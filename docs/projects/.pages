@@ -1,1 +1,6 @@
 title: Projects
+nav:
+  - index.md
+  - O.W.L. Online: owl-online
+  - HK Housing Datahub: hk-housing
+  - Resume bullet bank: resume-bullets.md

@@ -71,4 +71,6 @@ Working notes on applied AI systems, cloud platforms, and software engineering. 
 - **Practice** items test whether that model can be applied under a constraint.
 - **Projects** record what was actually built, measured, and rejected.
 
-New sections start with one example page that shows the intended format. Real entries are added as they are written.
+Each project has a hub with a short recap, the current status, a reading path, and links to the
+main-site case study and the canonical repository documents. Both projects are pre-publication;
+the hubs say so rather than implying a launch.
