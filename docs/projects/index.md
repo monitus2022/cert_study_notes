@@ -60,3 +60,6 @@ hub here, and the canonical engineering record in each repository.
 Each project hub links to its main-site case study, its repository, and the canonical
 engineering documents. The notes site is the curated narrative; the repository remains the
 source of truth for exact metrics and current behaviour.
+
+To see how I transfer these project decisions to unfamiliar problems, read
+[Interview preparation](../notes/interview-preparation.md).

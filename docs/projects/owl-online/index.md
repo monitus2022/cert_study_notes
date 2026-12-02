@@ -37,7 +37,8 @@ evidence, and abstains when the corpus does not support an answer.
 | [Run records](https://github.com/monitus2022/owl-online/tree/main/docs/runs) | The evidence behind each number |
 
 The Design FAQ, decision register, and evidence index are being written next. Until they land,
-the repository documents above are the canonical record.
+the repository documents above are the canonical record. To generalise these decisions beyond
+this project, see [Interview preparation](../../notes/interview-preparation.md).
 
 ## Architecture at a glance
 

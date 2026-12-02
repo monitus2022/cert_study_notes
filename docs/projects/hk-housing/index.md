@@ -43,7 +43,8 @@ static dashboard.
 | [Data catalogue](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/data-catalog.md) | Dataset cards, lineage, freshness, and licences |
 
 The Design FAQ, experiment register, and evidence index are being written next. Until they
-land, the repository documents above are the canonical record.
+land, the repository documents above are the canonical record. To generalise these decisions
+beyond this project, see [Interview preparation](../../notes/interview-preparation.md).
 
 ## Architecture at a glance
 
