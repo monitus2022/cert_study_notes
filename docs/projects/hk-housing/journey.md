@@ -3,15 +3,15 @@
 This is a capability history, not a calendar. The project had a long dormant gap, so the order
 below is dependency order: each stage answers a question the previous stage could not.
 
-!!! note "Pre-publication"
-    These stages describe work completed to date. The project is in final polish, not launched.
-    Last verified: **2026-12-02**. No dates are used.
+!!! success "Functionally complete"
+    The project is functionally complete and deployed. The remaining work is user testing of the
+    feature set, not core build. Last verified: **2026-12-02**. No dates are used.
 
 ## One-line spine
 
 > D0 proved the source; D1 made one schema; D2 made reruns safe and the data trustworthy; D3
-> made it analyzable and public; D4 broadened the data and began the search layer; D5 is the
-> remaining operational work. X is what I deliberately did not build.
+> made it analyzable and public; D4 broadened the data and shipped the search and unit-grain
+> layer; D5 is the remaining operational work. X is what I deliberately did not build.
 
 ## Stage ladder
 
@@ -21,8 +21,8 @@ below is dependency order: each stage answers a question the previous stage coul
 | **D1** | One schema | Can the data live in one model? | Consolidated Datahub repo, SQLAlchemy star schema, partitioning, retries, SQLite, Docker, Chroma | `docs/db.dbml`, README |
 | **D2** | Trustworthy reruns | Can we rerun without corrupting data, and trust the tables? | Idempotent upserts, additive migrations, `pipeline_runs` metadata, lazy credentials, read-only quality gates, coverage audits, orphan repair, baseline stats, tests, CI | ADR-002, #15, #16, #21, `docs/quality.md` |
 | **D3** | Public analytics | Can someone answer market questions without a backend? | Seven marts, indexes, documented grains, versioned snapshot, manifest contract, gzip, R2, static React dashboard | #18, #20, #33, #40, ADR-003/004/005, `docs/data-dictionary.md` |
-| **D4** | Breadth and search | Is the data complete enough, and can someone ask in natural language? | Rentals, RVD benchmarks, sale-type backfill, wiki links, price bands, segment summaries; NL search lexicon on a feature branch, not yet merged | #62, #71, #98, #103, #119, #145–#184, `docs/roadmap.md` |
-| **D5** | Operational maturity | Can it run itself? | Incremental crawls, scheduler, monitoring, stale-data alerts, optional Parquet exports | roadmap — partly future |
+| **D4** | Breadth and search | Is the data complete enough, and can someone ask in natural language? | Rentals, RVD benchmarks, sale-type backfill, wiki links, price bands, segment summaries; deterministic browser-side NL search and the unit-grain Units view | #62, #71, #98, #103, #119, #145–#184, `docs/roadmap.md` |
+| **D5** | Operational maturity | Can it run itself? | Live static deployment; incremental crawls, scheduler, monitoring, stale-data alerts, and optional Parquet exports remain roadmap | `docs/deployment.md`, `docs/roadmap.md` |
 | **X** | Deliberately not built | What did you refuse? | Hedonic ML model, text-to-SQL, live API, Kafka/Spark/Airflow | `docs/decisions.md`, `docs/roadmap.md` |
 
 ## The dormant gap
@@ -92,7 +92,7 @@ down the boundary.
 
 **What shipped:** seven analytics marts with documented grains, a generated data catalogue,
 indexes, a versioned serving snapshot, a manifest contract, gzip, R2 hosting, and a static React
-dashboard.
+dashboard. (An eighth, unit-grain mart followed in D4.)
 
 **Key decision:** materialise the marts and publish a snapshot instead of running live dashboard
 queries against the reference database.
@@ -108,13 +108,15 @@ the pipeline logs.
 **Goal:** broaden the dataset and let someone ask in natural language.
 
 **What shipped:** rentals, official RVD benchmarks as a separate aggregate layer, sale-type
-backfill, wiki links, district price bands, and segment summaries.
+backfill, wiki links, district price bands, segment summaries, a deterministic browser-side
+natural-language parser, and a unit-grain mart with a Units view over 84,798 recent-sale flats.
 
-**In progress:** the search layer is on a long-lived feature branch, not merged to the default
-branch: a gazetteer and place resolver, a normalizer and fuzzy matcher, a deterministic
-English/Chinese/mixed lexicon, and an NL dataset generator. The latest pass probed 18 realistic
-utterances, fixed a rent-budget false filter, and resolved 港島 and 日出康城. Per-ft² price and
-呎/平方米 area units are still in progress. It is not claimed as shipped here.
+The search layer is shipped in the static bundle behind a default-on flag: a gazetteer and place
+resolver, a normalizer and fuzzy matcher, and a deterministic English/Chinese/mixed lexicon. The
+latest pass probed 18 realistic utterances, fixed a rent-budget false filter, and resolved 港島
+and 日出康城. Per-ft² price and 呎/平方米 area units are supported in the shipped parser. The
+distilled teacher/student model, candidate-span generation, and teacher labels remain deferred;
+the lexicon is the production path.
 
 **Key decision:** keep the first search layer deterministic and lexicon-first, with five
 explicit outcomes: APPLY, APPLY+IGNORED, APPLY+DEFAULTED, ABSTAIN, and REFUSE. A wrong parse
@@ -134,15 +136,28 @@ filter is worse than a miss.
 
 **Goal:** make the platform run itself.
 
-**Status:** partly future. The current refresh is manual. Incremental crawls, a scheduler,
-monitoring, stale-data alerts, and optional Parquet exports are on the roadmap, not all
-delivered.
+**Status:** partly future. The frontend and schema-9 snapshot are live, but the current refresh
+is manual. Incremental crawls, a scheduler, monitoring, stale-data alerts, and optional Parquet
+exports are on the roadmap, not all delivered.
 
 **Key decision:** do not pretend manual refresh is automation. The docs say manual until the
 scheduler exists.
 
 **What I would tell my past self:** operational maturity is a separate capability from product
 delivery. A static snapshot can be useful long before the pipeline is self-running.
+
+## Where it stands
+
+The project is **functionally complete and deployed**, not merely a prototype:
+
+- the dashboard is live at [hk-housing.monitus.org](https://hk-housing.monitus.org/);
+- the current snapshot is schema 9, build `20261202unitref24`, with eight marts and 84,798
+  recent-sale flats;
+- the reference database reports `warn` with 0 critical findings and three known warnings;
+- the remaining product work is user testing of the feature set, not core build.
+
+The boundary is explicit: refresh is manual, there is no live API, the hedonic model and
+text-to-SQL are deliberately not built, and the data-quality caveats above still apply.
 
 ## X — Deliberately not built
 

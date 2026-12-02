@@ -72,5 +72,6 @@ Working notes on applied AI systems, cloud platforms, and software engineering. 
 - **Projects** record what was actually built, measured, and rejected.
 
 Each project has a hub with a short recap, the current status, a reading path, and links to the
-main-site case study and the canonical repository documents. Both projects are pre-publication;
-the hubs say so rather than implying a launch.
+main-site case study and the canonical repository documents. HK Housing is functionally complete
+and deployed; O.W.L. Online is pre-publication. The hubs state the current status rather than
+implying a launch.

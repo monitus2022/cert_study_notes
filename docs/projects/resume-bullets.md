@@ -1,9 +1,9 @@
 # Resume bullet bank
 
-!!! warning "Pre-publication"
-    These bullets describe work completed to date. Both projects are in final polish, and the
-    metrics are still being verified. Re-check every number before using a bullet in an
-    application. Last verified: **2026-12-02**.
+!!! info "Project status"
+    **HK Housing Datahub is functionally complete and deployed; O.W.L. Online is still in final
+    polish.** Re-check every number before using a bullet in an application. Last verified:
+    **2026-12-02**.
 
 Formula: **action + system + scale + metric + evidence link**.
 
@@ -27,11 +27,15 @@ Formula: **action + system + scale + metric + evidence link**.
 
 - Built a batch data platform ingesting ~1.1M sale transactions, ~53k rentals, 9,750 estates,
   and 30,501 buildings into a 30+ table SQLite star schema with idempotent upserts, quality
-  gates, and seven analytics marts.
+  gates, and eight analytics marts.
   [Architecture](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/architecture.md)
-- Built a versioned ~5.2 MB serving snapshot on R2 with a manifest contract and a generated data
-  catalogue, served by a static React dashboard with gzip and lazy loading.
+- Published a schema-9 serving snapshot (~8.7 MB across 13 files) on R2 with a manifest
+  contract and a generated data catalogue, served by a deployed static React dashboard with
+  gzip and lazy loading.
   [Serving](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/serving.md)
+- Added a unit-grain mart and Units view over 84,798 recent-sale flats, with a comparable-based
+  reference price, sample count, and basis kept separate from the last sale.
+  [Data dictionary](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/data-dictionary.md)
 - Integrated official RVD benchmarks as a separate region × saleable-area-class aggregate layer,
   keeping them distinct from estate-level HKP transactions and stating the granularity mismatch
   in the UI.
@@ -42,9 +46,10 @@ Formula: **action + system + scale + metric + evidence link**.
 - Documented 16,410 unrecoverable sale-type rows after a measured retry rather than guessing,
   preserving 98.5% coverage with an explicit caveat.
   [Data quality](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/quality.md)
-- Probed the natural-language search parser on 18 realistic utterances, found and fixed a
-  rent-budget false filter, and kept the lexicon behind a flag, off the default branch.
-  [Practicality probe](https://github.com/monitus2022/HK_Housing_Datahub/issues/182)
+- Shipped a deterministic browser-side natural-language search over 9,750 estates and 84,798
+  flats; probed it on 18 realistic utterances, found and fixed a rent-budget false filter, and
+  disclosed every ignored term instead of silently approximating.
+  [NL search record](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/nl-search-development.md)
 
 ## How to use
 

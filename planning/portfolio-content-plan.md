@@ -35,7 +35,7 @@ Do not invent metrics. Use the fact sheet in section 9 and link to the evidence.
 | Private interview rehearsal is not published | Keep it in `planning/` or a private repo |
 | Datahub journey uses a simplified `D0`–`D5` and `X`, with no dates | The project had a long dormant gap; capability order is more useful than a long ladder |
 | Repo GitHub milestones are not the journey structure | They describe release scope, not actual progression |
-| Both projects are pre-publication; docs must not imply completion | They are in final polish, not launched |
+| HK is functionally complete; OWL is pre-publication | Do not imply OWL completion or call either project launched |
 | Main site uses rounded metrics; exact values stay in evidence | Rounded values read better and avoid false precision |
 | Journey pages are public | They are strong evidence of judgment and iteration |
 | Notes nav keeps “Projects” | Avoid churn; it matches the main-site URL structure |
@@ -48,14 +48,14 @@ Start with section 13 (implementation checklist), then read the section for the 
 
 ### Publication status — read before writing any claim
 
-Both projects are **pre-publication**. They are in the final polish stage, not finished. Public URLs may already exist, but do not describe either project as finished, stable, production-grade, or fully launched until the owner confirms publication.
+**HK Housing Datahub is functionally complete and deployed.** **O.W.L. Online is pre-publication** and still in final polish. Public URLs exist for both, but do not describe either as launched or production-grade beyond the evidence.
 
 | Project | What exists | Project-level status to use |
 |---|---|---|
 | O.W.L. Online | API, frontend, eval harness, five subject packs, five exam banks | `pre-publication`, `in final polish` |
-| HK Housing Datahub | Dashboard, snapshot, marts, quality gates | `pre-publication`, `in final polish` |
+| HK Housing Datahub | Live dashboard, schema-9 snapshot, eight marts, quality gates | `functionally complete`, `deployed`; user testing remains |
 
-Use `shipped` only for individual capabilities that are actually complete. Use `partial`, `flag-off`, `deferred`, or `rejected` where true. Keep the project-level status `pre-publication` until launch.
+Use `shipped` for individual capabilities that are actually complete. Use `partial`, `flag-off`, `deferred`, or `rejected` where true. For HK, "functionally complete" means the core build is done and deployed; it does not mean feature-level user testing is finished.
 
 ### Partner-name policy (NDA)
 
@@ -91,7 +91,7 @@ Narrative: *“I can build the data platform and the AI product on top of it.”
 
 ### Current state
 
-Both projects are **pre-publication** and in final polish. Public URLs may exist, but the docs must not claim launch until the owner confirms it.
+HK Housing is **functionally complete and deployed**; O.W.L. Online is **pre-publication** and in final polish. Do not claim launch or production-grade status beyond the evidence.
 
 - Main site already has project pages:
   - `src/content/project/owl-online.md`
@@ -106,7 +106,7 @@ Both projects are **pre-publication** and in final polish. Public URLs may exist
   - `docs/projects/project-3.md`
 - Repos contain rich material:
   - OWL: `README.md`, `AGENTS.md`, `docs/architecture.md`, `docs/workplan.md`, `docs/runs/`, `eval/README.md`, `docs/routing-contracts.md`.
-  - HK: `README.md`, `PROJECT_REVIEW.md` (one level above the Datahub repo), `docs/architecture.md`, `docs/decisions.md`, `docs/quality.md`, `docs/serving.md`, `docs/roadmap.md`, `docs/nl-search-development.md` (feature branch, pending merge).
+  - HK: `README.md`, `PROJECT_REVIEW.md` (one level above the Datahub repo), `docs/architecture.md`, `docs/decisions.md`, `docs/quality.md`, `docs/serving.md`, `docs/deployment.md`, `docs/roadmap.md`, `docs/nl-search-development.md`.
 
 The eventual published snapshot only shows the best version. The journey — what was tried, rejected, and learned — is currently only recoverable from issues, PRs, commits, and run records. The notes site must preserve that human memory.
 
@@ -183,7 +183,7 @@ Target per project:
 - 1 architecture image
 - 3 key decisions, one line each
 - 1 honest limitation
-- 3 links: deep dive, project site (marked `pre-publication`), repo
+- 3 links: deep dive, project site (status labelled honestly), repo
 
 ### 5.2 Case study template
 
@@ -192,7 +192,7 @@ Target per project:
 3. **One architecture image** — thumbnail, links to the deep dive.
 4. **Three key decisions** — one line each.
 5. **One honest limitation** — builds credibility.
-6. **CTA row** — Deep dive, project site (marked `pre-publication`), repo.
+6. **CTA row** — Deep dive, project site (status labelled honestly), repo.
 
 Add a “For reviewers” box near the top:
 
@@ -245,17 +245,19 @@ Headline metrics:
 
 - 1.12M sale transactions, 53k rentals, 9,750 estates
 - 98.5% sale-type coverage with unrecoverable rows documented
-- ~5.2 MB versioned serving snapshot behind a static dashboard
+- Schema-9 snapshot with eight marts, including 84,798 recent-sale flats
+- ~8.7 MB versioned serving snapshot behind a live static dashboard
 
 Key decisions to mention:
 
 - SQLite with idempotent upserts for a single-writer platform.
 - Materialized marts, not live dashboard joins.
 - Static versioned snapshot, not a live API.
+- Flats, not listings: a separate unit grain with a comparable-based reference price.
 
 Honest limitation:
 
-- Scraped data, not official; no live API; manual refresh; ML model deferred.
+- Scraped data, not official; no live API; manual refresh; ML model deferred; feature-level user testing still pending.
 - MTR-line coverage keeps only the first line per estate; RVD benchmarks are regional aggregates,
   not estate-level valuations.
 
@@ -315,11 +317,11 @@ Private interview prep should live outside `docs/`, for example `planning/interv
 Each project hub must work as a standalone landing page:
 
 - 5-line recap
-- Status box: project-level `pre-publication` / `in final polish`, plus capability-level `shipped`, `flag-off`, `deferred`, `last verified`
+- Status box: project-level `functionally complete` / `pre-publication`, plus capability-level `shipped`, `flag-off`, `deferred`, `last verified`
 - “What this project demonstrates” — 3 bullets
 - Read-next table: page and focus, without time estimates
 - Link back to the main-site case study
-- Link to the project site (label it `pre-publication` until launch) and repo
+- Link to the project site with its current status (HK functionally complete; OWL pre-publication) and repo
 
 Example read-next table:
 
@@ -406,8 +408,8 @@ Use custom stage IDs `D0`–`D5`, plus `X` for deliberately not built. **No abso
 | **D1** | One schema | Can the data live in one model? | Consolidated Datahub repo, SQLAlchemy star schema, partitioning, retries, SQLite, Docker, Chroma | `docs/db.dbml`, README |
 | **D2** | Trustworthy reruns | Can we rerun without corrupting data, and trust the tables? | Idempotent upserts, additive migrations, `pipeline_runs` metadata, lazy credentials, read-only quality gates, coverage audits, orphan repair, baseline stats | ADR-002, #15, #16, #21, `docs/quality.md` |
 | **D3** | Public analytics | Can someone answer market questions without a backend? | Seven marts, indexes, documented grains, versioned snapshot, manifest contract, gzip, R2, static React dashboard | #18, #20, #33, #40, ADR-003/004/005, `docs/data-dictionary.md` |
-| **D4** | Breadth and search | Is the data complete enough, and can someone ask in natural language? | Rentals, RVD benchmarks, sale-type backfill, wiki links; NL search lexicon on a feature branch, not yet merged | #62, #71, #98, #103, #119, #145–#158, `docs/roadmap.md` |
-| **D5** | Operational maturity | Can it run itself? | Incremental crawls, scheduler, monitoring, stale-data alerts, Parquet exports | roadmap — partly future |
+| **D4** | Breadth and search | Is the data complete enough, and can someone ask in natural language? | Rentals, RVD benchmarks, sale-type backfill, wiki links; deterministic browser-side NL search and the unit-grain Units view | #62, #71, #98, #103, #119, #145–#184, `docs/roadmap.md` |
+| **D5** | Operational maturity | Can it run itself? | Live static deployment; incremental crawls, scheduler, monitoring, stale-data alerts, and Parquet exports remain roadmap | `docs/deployment.md`, `docs/roadmap.md` |
 | **X** | Deliberately not built | What did you refuse? | Hedonic ML model, text-to-SQL, live API, Kafka/Spark/Airflow | `docs/decisions.md`, `docs/roadmap.md` |
 
 Add a short section between D1 and D2:
@@ -416,7 +418,7 @@ Add a short section between D1 and D2:
 
 Add a “one-line spine” at the top:
 
-> D0 proved the source; D1 made one schema; D2 made reruns safe and the data trustworthy; D3 made it analyzable and public; D4 broadened the data and began the search layer; D5 is the remaining operational work. X is what I deliberately did not build.
+> D0 proved the source; D1 made one schema; D2 made reruns safe and the data trustworthy; D3 made it analyzable and public; D4 broadened the data and shipped the search and unit-grain layer; D5 is the remaining operational work. X is what I deliberately did not build.
 
 Add a snapshot-evolution table without dates:
 
@@ -426,6 +428,7 @@ Add a snapshot-evolution table without dates:
 | schema 6 | Monthly district price bands and segment summaries | Added distribution and segment comparisons |
 | schema 7 | RVD benchmark export | Added official aggregate context |
 | schema 8 | Sale-type labels in the recent-transactions export | Enabled first-hand/second-hand filtering |
+| schema 9 | Unit-grain `unit_recent` export with reference prices | Added the 84,798-flat Units view |
 
 Mapping confirmed against `docs/serving.md` on 2026-12-02.
 
@@ -489,14 +492,14 @@ Put this on `docs/projects/index.md` or `docs/projects/skills-matrix.md`.
 | Competency | OWL Online | HK Housing | Evidence |
 |---|---|---|---|
 | Data ingestion at scale | corpus ingest, chunking, index builds | 1.12M transactions, 53k rentals, 9.7k estates | READMEs, pipeline docs |
-| Schema and data modeling | subject packs, exam bank schema, evidence snapshots | 30+ table star schema, 7 marts | `docs/db.dbml`, pack schema |
+| Schema and data modeling | subject packs, exam bank schema, evidence snapshots | 30+ table star schema, 8 marts | `docs/db.dbml`, pack schema |
 | Pipeline reliability | eval gate, run records, pinned config | idempotent upserts, migrations, run metadata | ADR-002, CI |
 | Retrieval engineering | hybrid dense + BM25 + RRF + rerank | Chroma embeddings for wiki text | eval results |
-| Agentic orchestration | LangGraph router, policy/closed-fact/teaching gates | deterministic lexicon-first NL search (branch pending merge) | `routing-contracts.md` |
+| Agentic orchestration | LangGraph router, policy/closed-fact/teaching gates | deterministic browser-side NL search, no model call | `routing-contracts.md` |
 | Evaluation | gold set, judge calibration, abstention, negative results | quality gates, coverage audits, test suite | run records, `quality.md` |
 | Guardrails and security | typed citations, injection hardening, least-privilege contracts | read-only quality checks, upload gating | issues #216–#220, #307 |
 | Cost and latency | token budgets, exact cache, graceful degradation | static snapshot, gzip, lazy loading | workplan, ADR-005 |
-| Product delivery | FastAPI/SSE + React/Vite on Cloudflare | static React dashboard on Cloudflare | project sites (pre-publication) |
+| Product delivery | FastAPI/SSE + React/Vite on Cloudflare | live static React dashboard on Cloudflare | project sites |
 | AI-assisted engineering | AGENTS.md, reviewer subagent, MCP, per-ticket disclosure | agent workplans, review workflow | `AGENTS.md`, PR history |
 
 ### 6.10 Evidence index
@@ -508,7 +511,8 @@ One page per project mapping claims to evidence:
 | Hit@5 0.76 | `docs/runs/2026-11-07-113-ingest-rebaseline.md` |
 | 5 exam banks | issues #190, #213, #228, #230, #231 |
 | 1.12M transactions | `docs/baseline-stats.md`, README |
-| 7 marts | `docs/data-dictionary.md` |
+| 8 marts | `docs/data-dictionary.md` |
+| 84,798 recent-sale flats | `docs/serving.md` (schema 9) |
 
 ### 6.11 What not to put on the notes site
 
@@ -530,7 +534,7 @@ The README is the front door to the repo, not the full design document. It shoul
 ### 7.2 Required sections
 
 - One-paragraph description
-- Project site link and screenshot (label the link `pre-publication` until launch)
+- Project site link and screenshot (status labelled honestly)
 - 3 headline results, not the full table
 - Quickstart
 - Simplified architecture diagram
@@ -565,7 +569,7 @@ Duplicate stable summaries. Link volatile details.
 
 ### 7.4 README length
 
-Aim for 150–300 lines. Keep the top screen tight: name, one-liner, project link (marked `pre-publication` until launch), badges, screenshot. Move deep detail to `docs/` and link it.
+Aim for 150–300 lines. Keep the top screen tight: name, one-liner, project link (status labelled honestly), badges, screenshot. Move deep detail to `docs/` and link it.
 
 The current READMEs are detailed and valuable. Do not gut them; restructure so the first screen is a front door and the detail is linked.
 
@@ -590,7 +594,7 @@ The current READMEs are detailed and valuable. Do not gut them; restructure so t
 
 ## 9. Fact sheet
 
-> Last verified: 2026-12-02. Both projects are pre-publication; re-verify every number at launch. Metrics drift.
+> Last verified: 2026-12-02. HK is functionally complete and deployed; OWL is pre-publication. Re-verify every number before reuse. Metrics drift.
 
 ### 9.1 O.W.L. Online
 
@@ -669,15 +673,15 @@ Repo scale:
 ### 9.2 HK Housing Datahub
 
 Repository: `~/Documents/Github/HK_Housing/HK_Housing_Datahub`
-Project site (pre-publication): https://hk-housing.monitus.org
-Snapshot host (pre-publication): https://hk-housing-datahub.monitus.org
+Project site (functionally complete, deployed): https://hk-housing.monitus.org
+Snapshot host: https://hk-housing-datahub.monitus.org
 
 Project shape:
 
 - Batch data platform for Hong Kong housing data.
 - Sources: HKP, Chinese Wikipedia, RVD.
-- SQLite star schema, quality gates, seven marts, generated data catalogue, versioned snapshot
-  on R2, static React dashboard.
+- SQLite star schema, quality gates, eight marts, generated data catalogue, schema-9 versioned
+  snapshot on R2, live static React dashboard.
 - Optional Chroma embeddings for wiki text.
 - Frontend: overview KPIs, sale/rent pulse, district league, yield scatter, price bands, segment
   comparisons, RVD benchmarks, map clustering, estate deep links, recent transactions,
@@ -698,11 +702,12 @@ Scale:
 | Chroma chunks | 3,780 |
 | Sale date range | 1996–2026 |
 | Reference DB size | ~518 MB |
-| Serving snapshot | ~5.2 MB |
-| Snapshot schema | 8 |
-| Recent-transaction export | 87,393 rows |
-| Data catalogue | 27 tables, 4,010,048 rows |
-| Analytics marts | 7 |
+| Serving snapshot | ~8.7 MB across 13 files |
+| Snapshot schema | 9 |
+| Recent-transaction export | 87,393 rows (97.6% typed) |
+| Unit-grain export | 84,798 rows; 83,304 with a reference price |
+| Data catalogue | 28 tables, 4,010,048 rows |
+| Analytics marts | 8 |
 | Backend tests | 141 collected on `dev` (118 on `main`) |
 | GitHub issues | 83 total (21 open, 62 closed) |
 | Commits | ~390 on `dev`; ~300 on `main` |
@@ -736,21 +741,22 @@ Decisions:
 
 NL search:
 
-> Status: long-lived feature branch, not merged to the default branch. Do not describe the
-> search layer as shipped. The data breadth below is on `main`; the lexicon work is not.
+> Status: shipped in the static bundle behind a default-on flag. The lexicon is the production
+> path; the distilled teacher/student model remains deferred.
 
-- Deterministic lexicon runs in the browser; the production build tree-shakes it out unless
-  `VITE_FEATURE_NL_SEARCH` is on.
+- Deterministic lexicon runs in the browser; `VITE_FEATURE_NL_SEARCH` is on in production and
+  the flag-off build tree-shakes the parser out.
 - Lexicon parses first; model, when it exists, is a second opinion.
 - Covers English, Chinese, and mixed rows.
 - Five outcomes: APPLY, APPLY+IGNORED, APPLY+DEFAULTED, ABSTAIN, REFUSE.
-- 9,750 estates; index build ~59 ms; gazetteer ~1.4 kB gzipped.
+- 9,750 estates and 84,798 recent-sale flats; estate index build ~59 ms; gazetteer ~1.4 kB
+  gzipped.
 - Size bands at 400 ft² and 700 ft², roughly the 25th and 75th percentiles.
 - Result split: small 28.1%, middle 44.1%, large 27.8%.
 - No backend, no per-request inference, no text-to-SQL.
 - Latest pass: 18-utterance practicality probe; rent-budget false filter fixed; `港島` and
   `日出康城` resolved. Per-ft² price, `呎`/`平方米` area units, unspaced Chinese, and
-  building-age filters are tracked in issues #160–#184.
+  building-age filters are shipped in the lexicon.
 
 Negative results / trial and error:
 
@@ -828,12 +834,13 @@ Formula: **action + system + scale + metric + evidence link**.
 
 ### HK Housing
 
-- Built a batch data platform ingesting 1.12M sale transactions, 53k rentals, 9,750 estates, and 30,501 buildings into a 30+ table SQLite star schema with idempotent upserts, quality gates, and seven analytics marts.
-- Published a versioned 5.2 MB serving snapshot to R2 with a manifest contract and a generated data catalogue, served by a static React dashboard with gzip and lazy loading.
+- Built a batch data platform ingesting 1.12M sale transactions, 53k rentals, 9,750 estates, and 30,501 buildings into a 30+ table SQLite star schema with idempotent upserts, quality gates, and eight analytics marts.
+- Published a schema-9 serving snapshot (~8.7 MB across 13 files) to R2 with a manifest contract and a generated data catalogue, served by a deployed static React dashboard with gzip and lazy loading.
+- Added a unit-grain mart and Units view over 84,798 recent-sale flats, with a comparable-based reference price, sample count, and basis kept separate from the last sale.
 - Integrated official RVD benchmarks as a separate region × saleable-area-class aggregate layer, keeping them distinct from estate-level HKP transactions and stating the granularity mismatch in the UI.
 - Replaced non-idempotent bulk inserts with `ON CONFLICT` upserts; reruns became safe and memory bounded.
 - Documented 16,410 unrecoverable sale-type rows after a measured retry rather than guessing, preserving 98.5% coverage with an explicit caveat.
-- Probed the natural-language search parser on 18 realistic utterances, found and fixed a rent-budget false filter, and kept the lexicon behind a flag, off the default branch.
+- Shipped a deterministic browser-side natural-language search over 9,750 estates and 84,798 flats; probed it on 18 realistic utterances, found and fixed a rent-budget false filter, and disclosed every ignored term instead of silently approximating.
 
 Publish the full bullet bank on the notes site with evidence links. Keep private interview rehearsal separate and unpublished.
 
@@ -911,15 +918,20 @@ This is what makes the journey page possible later. Without it, history is recon
 - [ ] Link to the main-site case study and notes deep dive.
 - [ ] Do not copy full evaluation tables.
 
-### Phase 6 — Launch verification (only when the owner confirms publication)
+### Phase 6 — Release verification
 
-- [ ] Re-check every metric in section 9 against the current repo and eval output.
-- [ ] Replace `pre-publication` / `in final polish` with `shipped` only where true.
-- [ ] Confirm the public URL, snapshot URL, and API URL resolve and serve the current build.
+HK Housing is functionally complete and deployed; O.W.L. remains pre-publication.
+
+- [x] HK: re-check metrics against the schema-9 snapshot and repo docs.
+- [x] HK: confirm the public URL and snapshot host resolve and serve the current build.
+- [x] HK: replace project-level `pre-publication` with `functionally complete` where true.
+- [ ] HK: complete feature-level user testing and record the findings.
+- [ ] OWL: re-check every metric against the current repo and eval output.
+- [ ] OWL: replace `pre-publication` / `in final polish` with `shipped` only where true.
 - [ ] Re-run `mkdocs build` and `npm run build`.
 - [ ] Check every reciprocal link resolves.
 - [ ] Confirm no private interview prep or unverified claim is published.
-- [ ] Update every `lastVerified` date to the launch date.
+- [ ] Update every `lastVerified` date after each verification pass.
 
 ### Definition of done
 
@@ -928,7 +940,7 @@ This is what makes the journey page possible later. Without it, history is recon
 - READMEs: front door with docs map, quickstart, 3 results, limitations.
 - All links reciprocal and working.
 - No unverified numbers.
-- Project-level status is honest: `pre-publication` until launch is confirmed.
+- Project-level status is honest: HK `functionally complete`; OWL `pre-publication`.
 - `mkdocs build` passes.
 - `npm run build` passes.
 - No private interview prep published.
@@ -985,4 +997,4 @@ All seven were confirmed by the owner. Future agents should treat these as decis
 - `~/Documents/Github/HK_Housing/HK_Housing_Datahub/docs/quality.md`
 - `~/Documents/Github/HK_Housing/HK_Housing_Datahub/docs/serving.md`
 - `~/Documents/Github/HK_Housing/HK_Housing_Datahub/docs/roadmap.md`
-- `~/Documents/Github/HK_Housing/HK_Housing_Datahub/docs/nl-search-development.md` (feature branch, pending merge)
+- `~/Documents/Github/HK_Housing/HK_Housing_Datahub/docs/nl-search-development.md`
