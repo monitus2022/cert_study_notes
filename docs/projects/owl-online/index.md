@@ -27,15 +27,14 @@ evidence, and abstains when the corpus does not support an answer.
 - **Honest negative results.** A multi-book answer path reached 0.88 coverage but missed the
   faithfulness and token bars, so it stayed behind a flag.
 
-## Reading path
+## Read next
 
-| Time | Start here | What you get |
-|---|---|---|
-| 5 min | This page | The shape, the evidence, and the limits |
-| 10 min | [Journey](journey.md) | V1 → V3.1, including the rejected paths |
-| 15 min | [Repo architecture](https://github.com/monitus2022/owl-online/blob/main/docs/architecture.md) | Request path, retrieval, gates, contracts |
-| 15 min | [Repo workplan](https://github.com/monitus2022/owl-online/blob/main/docs/workplan.md) | Phase status and ticket map |
-| 10 min | [Run records](https://github.com/monitus2022/owl-online/tree/main/docs/runs) | The evidence behind each number |
+| Page | Focus |
+|---|---|
+| [Journey](journey.md) | V1 → V3.1, including the rejected paths |
+| [Repo architecture](https://github.com/monitus2022/owl-online/blob/main/docs/architecture.md) | Request path, retrieval, gates, contracts |
+| [Repo workplan](https://github.com/monitus2022/owl-online/blob/main/docs/workplan.md) | Phase status and ticket map |
+| [Run records](https://github.com/monitus2022/owl-online/tree/main/docs/runs) | The evidence behind each number |
 
 The Design FAQ, decision register, and evidence index are being written next. Until they land,
 the repository documents above are the canonical record.

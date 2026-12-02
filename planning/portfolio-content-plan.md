@@ -4,7 +4,7 @@
 >
 > Status: planning
 > Owner: Tommy Cheung
-> Last updated: 2026-11-29
+> Last updated: 2026-12-02
 > Scope: content architecture and writing plan. No product code changes.
 
 ---
@@ -256,6 +256,8 @@ Key decisions to mention:
 Honest limitation:
 
 - Scraped data, not official; no live API; manual refresh; ML model deferred.
+- MTR-line coverage keeps only the first line per estate; RVD benchmarks are regional aggregates,
+  not estate-level valuations.
 
 ### 5.5 What not to put on the main site
 
@@ -315,20 +317,19 @@ Each project hub must work as a standalone landing page:
 - 5-line recap
 - Status box: project-level `pre-publication` / `in final polish`, plus capability-level `shipped`, `flag-off`, `deferred`, `last verified`
 - “What this project demonstrates” — 3 bullets
-- Reading path with time estimates
+- Read-next table: page and focus, without time estimates
 - Link back to the main-site case study
 - Link to the project site (label it `pre-publication` until launch) and repo
 
-Example reading path:
+Example read-next table:
 
-```text
-5 min   Overview
-15 min  Architecture
-15 min  Evaluation
-10 min  Decisions
-10 min  What failed
-10 min  Design FAQ
-```
+| Page | Focus |
+|---|---|
+| Journey | Phases, rejected paths, and what changed |
+| Architecture | Request path, boundaries, and contracts |
+| Evaluation | Gold sets, baselines, and failure modes |
+| Decisions | What was chosen, rejected, and why |
+| Design FAQ | The questions a reviewer will ask |
 
 ### 6.4 Deep-dive pages
 
@@ -421,12 +422,12 @@ Add a snapshot-evolution table without dates:
 
 | Snapshot | What it added | Why it mattered |
 |---|---|---|
-| schema 5 | Visualization-first overview and trends | Made the data legible |
-| schema 6 | RVD benchmarks | Added official context |
-| schema 7 | Sale-type filters | Enabled first/second-hand analysis |
-| schema 8 | Rentals and refreshed coverage | Made rent trends real and current |
+| schema 5 | `catalog.json` and `wiki_title` | Made dataset metadata and wiki links part of the snapshot |
+| schema 6 | Monthly district price bands and segment summaries | Added distribution and segment comparisons |
+| schema 7 | RVD benchmark export | Added official aggregate context |
+| schema 8 | Sale-type labels in the recent-transactions export | Enabled first-hand/second-hand filtering |
 
-Confirm exact mapping from `docs/` and issue history before publishing.
+Mapping confirmed against `docs/serving.md` on 2026-12-02.
 
 ### 6.6 Decision register
 
@@ -589,7 +590,7 @@ The current READMEs are detailed and valuable. Do not gut them; restructure so t
 
 ## 9. Fact sheet
 
-> Last verified: 2026-11-29. Both projects are pre-publication; re-verify every number at launch. Metrics drift.
+> Last verified: 2026-12-02. Both projects are pre-publication; re-verify every number at launch. Metrics drift.
 
 ### 9.1 O.W.L. Online
 
@@ -675,8 +676,12 @@ Project shape:
 
 - Batch data platform for Hong Kong housing data.
 - Sources: HKP, Chinese Wikipedia, RVD.
-- SQLite star schema, quality gates, seven marts, versioned snapshot on R2, static React dashboard.
+- SQLite star schema, quality gates, seven marts, generated data catalogue, versioned snapshot
+  on R2, static React dashboard.
 - Optional Chroma embeddings for wiki text.
+- Frontend: overview KPIs, sale/rent pulse, district league, yield scatter, price bands, segment
+  comparisons, RVD benchmarks, map clustering, estate deep links, recent transactions,
+  catalogue, and Wikipedia links.
 
 Scale:
 
@@ -694,20 +699,25 @@ Scale:
 | Sale date range | 1996–2026 |
 | Reference DB size | ~518 MB |
 | Serving snapshot | ~5.2 MB |
+| Snapshot schema | 8 |
+| Recent-transaction export | 87,393 rows |
+| Data catalogue | 27 tables, 4,010,048 rows |
 | Analytics marts | 7 |
-| Backend tests | 141 collected |
-| GitHub issues | 79 total (17 open, 62 closed) |
-| Commits | ~375 |
+| Backend tests | 141 collected on `dev` (118 on `main`) |
+| GitHub issues | 83 total (21 open, 62 closed) |
+| Commits | ~390 on `dev`; ~300 on `main` |
 
 Data-quality facts:
 
-- `mkt_type` coverage 98.5%.
+- `mkt_type` coverage 98.5%; the recent-transaction export is 97.6% typed by sale type.
 - 16,410 older rows remain `NULL`; a measured retry of 4,818 affected buildings recovered one row, so the remainder is documented as unrecoverable.
 - `net_area` null or non-positive for ~24.0% of units.
 - `bedroom` missing for ~47%.
 - Coordinates missing for 633 estates.
 - `first_op_date` missing for 887 estates.
-- 160 `buildings.phase_id` orphan rows found and repaired.
+- 160 `buildings.phase_id` orphan rows found and repaired; the refreshed DB reports 0 critical findings.
+- Quality gate after the 2026-11 refresh: `warn`, 0 critical, 3 warnings (non-positive areas, estate coverage, transaction estates without market data).
+- `estate_mtr_lines` keeps only the first MTR line per estate, so support is incomplete.
 - RVD is a separate region × saleable-area-class aggregate layer, never mixed into estate-level figures.
 
 Decisions:
@@ -718,21 +728,29 @@ Decisions:
 - ADR-004: static versioned snapshot on R2 instead of a live API.
 - ADR-005: gzip JSON rather than Parquet for the serving layer.
 - ADR-006: gate the legacy raw uploader.
+- RVD benchmarks as a separate region × saleable-area-class layer, never mixed into estate-level
+  figures.
+- Generated data catalogue from curated metadata plus read-only introspection.
 - Do not build text-to-SQL.
 - Do not over-engineer with Kafka/Spark/Airflow.
 
 NL search:
 
-> Status: feature branch, pending merge. Do not describe the search layer as shipped on the
-> default branch until it is merged. The data breadth below is on `main`; the lexicon work is not.
+> Status: long-lived feature branch, not merged to the default branch. Do not describe the
+> search layer as shipped. The data breadth below is on `main`; the lexicon work is not.
 
-- Deterministic lexicon runs in the browser.
+- Deterministic lexicon runs in the browser; the production build tree-shakes it out unless
+  `VITE_FEATURE_NL_SEARCH` is on.
 - Lexicon parses first; model, when it exists, is a second opinion.
 - Covers English, Chinese, and mixed rows.
+- Five outcomes: APPLY, APPLY+IGNORED, APPLY+DEFAULTED, ABSTAIN, REFUSE.
 - 9,750 estates; index build ~59 ms; gazetteer ~1.4 kB gzipped.
 - Size bands at 400 ft² and 700 ft², roughly the 25th and 75th percentiles.
 - Result split: small 28.1%, middle 44.1%, large 27.8%.
 - No backend, no per-request inference, no text-to-SQL.
+- Latest pass: 18-utterance practicality probe; rent-budget false filter fixed; `港島` and
+  `日出康城` resolved. Per-ft² price, `呎`/`平方米` area units, unspaced Chinese, and
+  building-age filters are tracked in issues #160–#184.
 
 Negative results / trial and error:
 
@@ -743,6 +761,11 @@ Negative results / trial and error:
 - Joined district labels: components are planted, joined label is not typed.
 - Estate names must resolve before district names (`Mei Foo Sun Chuen` starts with `Mei Foo`).
 - Non-positive area is a source limitation, not a pipeline bug; warning, not critical.
+- A rent budget (`租金2萬以下`) was parsed as a sale ceiling and returned an empty result that
+  looked like a real answer; the practicality probe found it and the parser now discloses that
+  rent is not filterable.
+- Generated-text baselines can look clean while missing typed-speech failures; the 18-utterance
+  probe found the one real bug.
 
 ---
 
@@ -805,10 +828,12 @@ Formula: **action + system + scale + metric + evidence link**.
 
 ### HK Housing
 
-- Built a batch data platform ingesting 1.12M sale transactions, 53k rentals, and 9,750 estates into a 30+ table SQLite star schema with idempotent upserts, quality gates, and seven analytics marts.
-- Published a versioned 5.2 MB serving snapshot to R2 with a manifest contract, served by a static React dashboard with gzip and lazy loading.
+- Built a batch data platform ingesting 1.12M sale transactions, 53k rentals, 9,750 estates, and 30,501 buildings into a 30+ table SQLite star schema with idempotent upserts, quality gates, and seven analytics marts.
+- Published a versioned 5.2 MB serving snapshot to R2 with a manifest contract and a generated data catalogue, served by a static React dashboard with gzip and lazy loading.
+- Integrated official RVD benchmarks as a separate region × saleable-area-class aggregate layer, keeping them distinct from estate-level HKP transactions and stating the granularity mismatch in the UI.
 - Replaced non-idempotent bulk inserts with `ON CONFLICT` upserts; reruns became safe and memory bounded.
 - Documented 16,410 unrecoverable sale-type rows after a measured retry rather than guessing, preserving 98.5% coverage with an explicit caveat.
+- Probed the natural-language search parser on 18 realistic utterances, found and fixed a rent-budget false filter, and kept the lexicon behind a flag, off the default branch.
 
 Publish the full bullet bank on the notes site with evidence links. Keep private interview rehearsal separate and unpublished.
 

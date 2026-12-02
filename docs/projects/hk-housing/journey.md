@@ -5,7 +5,7 @@ below is dependency order: each stage answers a question the previous stage coul
 
 !!! note "Pre-publication"
     These stages describe work completed to date. The project is in final polish, not launched.
-    Last verified: **2026-11-29**. No dates are used.
+    Last verified: **2026-12-02**. No dates are used.
 
 ## One-line spine
 
@@ -19,10 +19,10 @@ below is dependency order: each stage answers a question the previous stage coul
 |---|---|---|---|---|
 | **D0** | Source proof | Can we get the data at all? | HKP crawlers, raw payload capture, JSON-to-table mapping, wiki fetch, first embedding prototype | issues #3–#10, `HK_Housing_Crawler`, `docs/api_responses/` |
 | **D1** | One schema | Can the data live in one model? | Consolidated Datahub repo, SQLAlchemy star schema, partitioning, retries, SQLite, Docker, Chroma | `docs/db.dbml`, README |
-| **D2** | Trustworthy reruns | Can we rerun without corrupting data, and trust the tables? | Idempotent upserts, additive migrations, `pipeline_runs` metadata, lazy credentials, read-only quality gates, coverage audits, orphan repair, baseline stats | ADR-002, #15, #16, #21, `docs/quality.md` |
+| **D2** | Trustworthy reruns | Can we rerun without corrupting data, and trust the tables? | Idempotent upserts, additive migrations, `pipeline_runs` metadata, lazy credentials, read-only quality gates, coverage audits, orphan repair, baseline stats, tests, CI | ADR-002, #15, #16, #21, `docs/quality.md` |
 | **D3** | Public analytics | Can someone answer market questions without a backend? | Seven marts, indexes, documented grains, versioned snapshot, manifest contract, gzip, R2, static React dashboard | #18, #20, #33, #40, ADR-003/004/005, `docs/data-dictionary.md` |
-| **D4** | Breadth and search | Is the data complete enough, and can someone ask in natural language? | Rentals, RVD benchmarks, sale-type backfill, wiki links; NL search lexicon on a feature branch, not yet merged | #62, #71, #98, #103, #119, #145–#158, `docs/roadmap.md` |
-| **D5** | Operational maturity | Can it run itself? | Incremental crawls, scheduler, monitoring, stale-data alerts, Parquet exports | roadmap — partly future |
+| **D4** | Breadth and search | Is the data complete enough, and can someone ask in natural language? | Rentals, RVD benchmarks, sale-type backfill, wiki links, price bands, segment summaries; NL search lexicon on a feature branch, not yet merged | #62, #71, #98, #103, #119, #145–#184, `docs/roadmap.md` |
+| **D5** | Operational maturity | Can it run itself? | Incremental crawls, scheduler, monitoring, stale-data alerts, optional Parquet exports | roadmap — partly future |
 | **X** | Deliberately not built | What did you refuse? | Hedonic ML model, text-to-SQL, live API, Kafka/Spark/Airflow | `docs/decisions.md`, `docs/roadmap.md` |
 
 ## The dormant gap
@@ -71,8 +71,10 @@ part.
 **Goal:** make a rerun safe, and make the tables trustworthy enough to publish.
 
 **What shipped:** idempotent `ON CONFLICT` upserts, additive migrations, `pipeline_runs`
-metadata, lazy credentials, read-only quality gates, coverage audits, orphan repair, and baseline
-statistics.
+metadata, lazy credentials, read-only quality gates, coverage audits, orphan repair, baseline
+statistics, fixture-based tests, and CI. The refreshed reference database now reports `warn`
+with 0 critical findings and three known warnings: non-positive areas, estate coverage, and
+transaction estates without market data.
 
 **Key decision:** replace bulk inserts with upserts rather than adding a staging-and-swap layer.
 The single-writer constraint made the simpler contract viable.
@@ -88,8 +90,9 @@ down the boundary.
 
 **Goal:** let someone answer market questions without a backend.
 
-**What shipped:** seven analytics marts with documented grains, indexes, a versioned serving
-snapshot, a manifest contract, gzip, R2 hosting, and a static React dashboard.
+**What shipped:** seven analytics marts with documented grains, a generated data catalogue,
+indexes, a versioned serving snapshot, a manifest contract, gzip, R2 hosting, and a static React
+dashboard.
 
 **Key decision:** materialise the marts and publish a snapshot instead of running live dashboard
 queries against the reference database.
@@ -104,27 +107,36 @@ the pipeline logs.
 
 **Goal:** broaden the dataset and let someone ask in natural language.
 
-**What shipped:** rentals, RVD benchmarks, sale-type backfill, and wiki links.
+**What shipped:** rentals, official RVD benchmarks as a separate aggregate layer, sale-type
+backfill, wiki links, district price bands, and segment summaries.
 
-**In progress:** the search layer — gazetteer, normalizer, fuzzy matcher, a deterministic
-English/Chinese/mixed lexicon, and an NL dataset generator — is on a feature branch and is not
-merged to the default branch yet. It is not claimed as shipped here.
+**In progress:** the search layer is on a long-lived feature branch, not merged to the default
+branch: a gazetteer and place resolver, a normalizer and fuzzy matcher, a deterministic
+English/Chinese/mixed lexicon, and an NL dataset generator. The latest pass probed 18 realistic
+utterances, fixed a rent-budget false filter, and resolved 港島 and 日出康城. Per-ft² price and
+呎/平方米 area units are still in progress. It is not claimed as shipped here.
 
-**Key decision:** keep the first search layer deterministic and lexicon-first. It is easier to
-audit than a text-to-SQL model, and it fails in ways a user can understand.
+**Key decision:** keep the first search layer deterministic and lexicon-first, with five
+explicit outcomes: APPLY, APPLY+IGNORED, APPLY+DEFAULTED, ABSTAIN, and REFUSE. A wrong parse
+must look different from a right one. That is easier to audit than a text-to-SQL model, and it
+fails in ways a user can understand.
 
-**What failed:** the NL layer is not a general chatbot. It handles the intents it was built for
-and falls back otherwise. The deferred text-to-SQL path remains deferred.
+**What failed:** the generated-text baseline looked clean; the practicality probe found the
+real bug. A rent budget (`租金2萬以下`) was read as a sale ceiling, producing an empty result
+that looked like a real answer. The parser now consumes rent markers and discloses that rent is
+not filterable. Remaining gaps include simplified Chinese place names, `一廳`/`左右` noise, and
+per-ft² prices.
 
-**What I would tell my past self:** a deterministic search layer is a product decision, not a
-compromise. It is also the reason the failure modes are explainable.
+**What I would tell my past self:** test on typed speech, not generated templates. A false
+filter is worse than a miss.
 
 ## D5 — Operational maturity
 
 **Goal:** make the platform run itself.
 
-**Status:** partly future. Incremental crawls, a scheduler, monitoring, stale-data alerts, and
-Parquet exports are on the roadmap, not all delivered.
+**Status:** partly future. The current refresh is manual. Incremental crawls, a scheduler,
+monitoring, stale-data alerts, and optional Parquet exports are on the roadmap, not all
+delivered.
 
 **Key decision:** do not pretend manual refresh is automation. The docs say manual until the
 scheduler exists.
@@ -144,7 +156,11 @@ delivery. A static snapshot can be useful long before the pipeline is self-runni
 ## Where the evidence lives
 
 - [Architecture](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/architecture.md)
+- [Data dictionary](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/data-dictionary.md)
+- [Data catalogue](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/data-catalog.md)
+- [Baseline stats](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/baseline-stats.md)
 - [Decisions](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/decisions.md)
 - [Data quality](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/quality.md)
 - [Serving](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/serving.md)
+- [Deployment](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/deployment.md)
 - [Roadmap](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/roadmap.md)
