@@ -702,7 +702,7 @@ Scale:
 | Chroma chunks | 3,780 |
 | Sale date range | 1996–2026 |
 | Reference DB size | ~518 MB |
-| Serving snapshot | ~8.7 MB across 13 files |
+| Serving snapshot | ~8.7 MB across 13 uploads (12 build files + pointer) |
 | Snapshot schema | 9 |
 | Recent-transaction export | 87,393 rows (97.6% typed) |
 | Unit-grain export | 84,798 rows; 83,304 with a reference price |
@@ -835,7 +835,7 @@ Formula: **action + system + scale + metric + evidence link**.
 ### HK Housing
 
 - Built a batch data platform ingesting 1.12M sale transactions, 53k rentals, 9,750 estates, and 30,501 buildings into a 30+ table SQLite star schema with idempotent upserts, quality gates, and eight analytics marts.
-- Published a schema-9 serving snapshot (~8.7 MB across 13 files) to R2 with a manifest contract and a generated data catalogue, served by a deployed static React dashboard with gzip and lazy loading.
+- Published a schema-9 serving snapshot (~8.7 MB across 13 uploads: 12 build files plus the short-cache pointer) to R2 with a manifest contract and a generated data catalogue, served by a deployed static React dashboard with gzip and lazy loading.
 - Added a unit-grain mart and Units view over 84,798 recent-sale flats, with a comparable-based reference price, sample count, and basis kept separate from the last sale.
 - Integrated official RVD benchmarks as a separate region × saleable-area-class aggregate layer, keeping them distinct from estate-level HKP transactions and stating the granularity mismatch in the UI.
 - Replaced non-idempotent bulk inserts with `ON CONFLICT` upserts; reruns became safe and memory bounded.

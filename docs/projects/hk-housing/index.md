@@ -70,7 +70,8 @@ flowchart TD
 ```
 
 The reference database is roughly 518 MB. The serving snapshot is roughly 8.7 MB across 13
-files because it contains only the marts and fields the dashboard needs. RVD data is a separate
+uploads — 12 build files plus the short-cache pointer — because it contains only the marts and
+fields the dashboard needs. RVD data is a separate
 region × saleable-area-class aggregate; it is never mixed into estate-level figures. The current
 snapshot is schema 9 and carries sale-type labels, price bands, segment summaries, RVD
 benchmarks, the catalogue, and the unit-grain reference-price export.
