@@ -29,9 +29,9 @@ Formula: **action + system + scale + metric + evidence link**.
   and 30,501 buildings into a 30+ table SQLite star schema with idempotent upserts, quality
   gates, and eight analytics marts.
   [Architecture](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/architecture.md)
-- Published a schema-9 serving snapshot (~8.7 MB across 13 files) on R2 with a manifest
-  contract and a generated data catalogue, served by a deployed static React dashboard with
-  gzip and lazy loading.
+- Published a schema-9 serving snapshot (~8.7 MB across 13 uploads: 12 build files plus the
+  short-cache pointer) on R2 with a manifest contract and a generated data catalogue, served by
+  a deployed static React dashboard with gzip and lazy loading.
   [Serving](https://github.com/monitus2022/HK_Housing_Datahub/blob/main/docs/serving.md)
 - Added a unit-grain mart and Units view over 84,798 recent-sale flats, with a comparable-based
   reference price, sample count, and basis kept separate from the last sale.
