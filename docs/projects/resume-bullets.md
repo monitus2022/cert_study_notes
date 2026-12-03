@@ -1,27 +1,35 @@
 # Resume bullet bank
 
 !!! info "Project status"
-    **HK Housing Datahub is functionally complete and deployed; O.W.L. Online is still in final
-    polish.** Re-check every number before using a bullet in an application. Last verified:
-    **2026-12-02**.
+    **HK Housing Datahub is functionally complete and deployed; O.W.L. Online is live.**
+    Re-check every number before using a bullet in an application. Last verified:
+    **2026-12-03**.
 
 Formula: **action + system + scale + metric + evidence link**.
 
 ## O.W.L. Online
 
-- Built a grounded RAG service (FastAPI/SSE, LangGraph router, hybrid dense + BM25 retrieval
-  with reranking); measured Hit@5 ~0.76 on a 61-item gold set, 13/15 judge-correct, and 10/10
-  abstention on unanswerable questions.
+- Built and shipped a grounded RAG service (FastAPI/SSE, LangGraph router, hybrid dense + BM25
+  retrieval with reranking); measured Hit@5 0.76 on a 61-item gold set, 13/15 judge-correct, and
+  10/10 abstention on unanswerable questions.
   [Evaluation](https://github.com/monitus2022/owl-online/blob/main/eval/README.md)
 - Designed an evaluation harness that separates retrieval, generation, grounding, and abstention
-  failures; gated CI on regression and committed roughly 66 run records.
+  failures; gated CI on regression and committed 66 run records.
   [Run records](https://github.com/monitus2022/owl-online/tree/main/docs/runs)
+- Moved lesson faithfulness from 2/30 to 11/30 with evidence-group and prompt-ordering fixes,
+  and documented the residual instead of claiming the bar was met.
+  [Run record](https://github.com/monitus2022/owl-online/blob/main/docs/runs/2026-11-22-310-hierarchy-order.md)
+- Built a five-subject exam bank (25 MCQ + 25 short answer each), served 6 MCQ + 4 short-answer
+  papers for 50 marks, and calibrated the pinned rubric judge to adjacent agreement
+  0.9167–1.0000 and MAE 0.0417–0.375.
+  [Exam evaluation](https://github.com/monitus2022/owl-online/tree/main/eval/exam)
 - Killed a multi-book answer path after a pre-registered holdout missed faithfulness (0.79 vs
   0.88) and the token budget (4.7k vs 3k), keeping the feature flag off.
   [Workplan](https://github.com/monitus2022/owl-online/blob/main/docs/workplan.md)
-- Calibrated an LLM judge across five exam banks; median-of-three gating reached adjacent
-  agreement 0.9167–1.0000 and MAE 0.042–0.375.
-  [Workplan](https://github.com/monitus2022/owl-online/blob/main/docs/workplan.md)
+- Deployed the API and React frontend on EC2 and Cloudflare with deterministic eval checks in
+  CI, cost caps, session ownership, a deploy guard, and a documented manual production check of
+  all five packs and banks; repeatable verification automation is tracked in #321.
+  [Deploy](https://github.com/monitus2022/owl-online/blob/main/docs/deploy.md)
 
 ## HK Housing Datahub
 

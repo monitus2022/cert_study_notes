@@ -73,5 +73,4 @@ Working notes on applied AI systems, cloud platforms, and software engineering. 
 
 Each project has a hub with a short recap, the current status, a reading path, and links to the
 main-site case study and the canonical repository documents. HK Housing is functionally complete
-and deployed; O.W.L. Online is pre-publication. The hubs state the current status rather than
-implying a launch.
+and deployed; O.W.L. Online is live. The hubs state the current status and the open work.
