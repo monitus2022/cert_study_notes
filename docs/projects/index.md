@@ -5,8 +5,8 @@ hub here, and the canonical engineering record in each repository.
 
 !!! info "Project status"
     **HK Housing Datahub is functionally complete and deployed.** The remaining work is user
-    testing of the feature set. **O.W.L. Online is still in final polish.** Last verified:
-    **2026-12-02** for HK Housing; **2026-11-29** for O.W.L. Online.
+    testing of the feature set. **O.W.L. Online is live.** Last verified: **2026-12-02** for
+    HK Housing; **2026-12-03** for O.W.L. Online.
 
 <div class="grid cards" markdown>
 
@@ -17,7 +17,7 @@ hub here, and the canonical engineering record in each repository.
     A grounded, agentic RAG study assistant. Chat, practice, feedback, lesson mode, and a
     served exam bank over one retrieval core.
 
-    **Status:** in final polish · **Evidence:** Hit@5 ~0.76, 13/15 judge-correct, 10/10 abstention
+    **Status:** live · **Evidence:** five packs, five exam banks, Hit@5 0.76, 10/10 abstention
 
     [:octicons-arrow-right-24: Project hub](owl-online/index.md)
 

@@ -4,9 +4,9 @@ This is a capability history, not a release calendar. Each phase marks a change 
 system could do or prove. The labels match the repository workplan so the narrative and the
 tickets stay connected.
 
-!!! note "Pre-publication"
-    These phases describe work completed to date. The project is in final polish, not launched.
-    Last verified: **2026-11-29**.
+!!! info "Live"
+    These phases describe work completed to date. O.W.L. Online is live and was verified in
+    production on **2026-12-03**.
 
 ## The short version
 
@@ -17,6 +17,7 @@ tickets stay connected.
 | **V2.5** | Subject packs | Five versioned packs and lesson mode behind a flag | Lesson faithfulness still low |
 | **V3** | Exam bank and continuity | Five banks, hybrid grading, judge calibration, short-term memory | Auth and continuous lesson mode |
 | **V3.1** | RAG hardening | Better multi-turn retrieval and lesson faithfulness | Faithfulness still below bar |
+| **Production** | Live service | Five packs and banks verified, session secret, bounded streams, residual classifier, copy pass | Auth, monitoring, RAG residual |
 
 ---
 
@@ -101,7 +102,7 @@ variable-cost; exam content is generated offline, validated, versioned, and serv
 database.
 
 **Metric before → after:** judge calibration reached adjacent agreement 0.9167–1.0000 and MAE
-0.042–0.375 across the banks. DADA uses median-of-three gating.
+0.0417–0.375 across the banks. DADA uses median-of-three gating.
 
 **What failed:** cross-device exam history needs authentication (#35), and continuous lesson mode
 (#43) is still not delivered. Anonymous threads are enough for continuity, but not for a
@@ -145,6 +146,31 @@ index.
 
 ---
 
+## Production hardening
+
+**Goal:** make the live service trustworthy enough to leave running, not just functional.
+
+**What shipped:** all five subject packs and all five exam banks were uploaded and verified in
+production; the repeatable upload and post-deploy verification automation remains #321. The
+anonymous session secret was set so cookies and counters survive a restart (#322); the client and
+API bound stalled streams (#323); the residual intent classifier runs in shadow mode with a
+retryable cache (#327); and the student-facing copy was centralised (#331). The deploy workflow
+builds, pushes, rolls out, and runs a rollout guard, and the eval, web, e2e and Docker checks run
+on every pull request.
+
+**Key decision:** treat deployment and operations as part of the product. A missing pack or an
+unset session secret was invisible to the health check, so the documented manual check verifies
+the served surface, not just the process; automation is tracked in #321.
+
+**What stayed open:** auth and per-user history (#35), continuous lesson mode (#43), the RAG
+residual (#250, #251, #252, #253, #259), per-API latency monitoring (#323, #325), and the
+repeatable pack upload and post-deploy verification automation (#321).
+
+**What I would tell my past self:** a health check that only returns `{"status":"ok"}` does not
+tell you the product is serving. Assert the packs, the banks, and the session boundary.
+
+---
+
 ## Where the evidence lives
 
 - [Workplan](https://github.com/monitus2022/owl-online/blob/main/docs/workplan.md) — phase status
@@ -155,3 +181,4 @@ index.
   the harness is structured.
 - [Routing contracts](https://github.com/monitus2022/owl-online/blob/main/docs/routing-contracts.md)
   — the gate and citation contracts.
+- [API documentation](https://api.monitus.org/docs) — the served contract.
