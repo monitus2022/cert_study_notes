@@ -1,5 +1,7 @@
 ---
 title: Home
+hide:
+  - navigation
 ---
 
 # Engineering Notes
@@ -62,15 +64,3 @@ Working notes on applied AI systems, cloud platforms, and software engineering. 
     [:octicons-arrow-right-24: Token counter](tools/token_count.md)
 
 </div>
-
----
-
-## How to read this site
-
-- **Notes** capture the model of a topic: terms, mechanisms, and failure modes.
-- **Practice** items test whether that model can be applied under a constraint.
-- **Projects** record what was actually built, measured, and rejected.
-
-Each project has a hub with a short recap, the current status, a reading path, and links to the
-main-site case study and the canonical repository documents. HK Housing is functionally complete
-and deployed; O.W.L. Online is live. The hubs state the current status and the open work.
