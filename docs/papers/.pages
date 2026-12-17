@@ -1,0 +1,11 @@
+title: Papers
+nav:
+  - index.md
+  - LLM Fundamentals: llm-fundamentals
+  - RAG & Retrieval: rag-retrieval
+  - Evaluation & Reliability: evaluation-reliability
+  - Agents & Tools: agents-tools
+  - Training & Adaptation: training-adaptation
+  - Systems & Inference: systems-inference
+  - Modeling & Classical ML: modeling-classical-ml
+  - Safety & Security: safety-security

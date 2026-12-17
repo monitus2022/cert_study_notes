@@ -19,6 +19,15 @@ Working notes on applied AI systems, cloud platforms, and software engineering. 
 
     [:octicons-arrow-right-24: Notes](notes/index.md)
 
+-   :material-file-document-outline:{ .lg .middle } __Papers__
+
+    ---
+
+    Paper deep-dives with interactive visualizations, worked math, and
+    interview questions.
+
+    [:octicons-arrow-right-24: Papers](papers/index.md)
+
 -   :material-clipboard-text-outline:{ .lg .middle } __Practice__
 
     ---
