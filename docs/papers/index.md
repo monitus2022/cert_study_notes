@@ -16,13 +16,14 @@ paper sits next to the questions it helps answer.
 | Category | What belongs here | Interview angle |
 | --- | --- | --- |
 | [LLM Fundamentals](llm-fundamentals/index.md) | Architectures, attention, tokenization, context, sampling | Explain the mechanism and its production consequence |
-| [RAG & Retrieval](rag-retrieval/index.md) | Embeddings, search, chunking, reranking, long context | Debug retrieval before generation; justify context packing |
-| [Evaluation & Reliability](evaluation-reliability/index.md) | Metrics, LLM-as-judge, gold sets, regression gates | Choose what to measure and what blocks a release |
-| [Agents & Tools](agents-tools/index.md) | Tool use, planning, memory, multi-agent workflows | Control blast radius, stop conditions, trajectory evals |
+| [Retrieval & Agents](retrieval-agents/index.md) | Embeddings, search, chunking, reranking, long context, tool use, planning, memory | Debug retrieval, justify context packing, control agent blast radius |
 | [Training & Adaptation](training-adaptation/index.md) | Pretraining, fine-tuning, LoRA, distillation, alignment | Choose prompt vs RAG vs fine-tune from data and cost |
-| [Systems & Inference](systems-inference/index.md) | Serving, KV cache, quantization, batching, cost, latency | Estimate cost/latency and cut them without losing quality |
+| [Inference & Systems](inference-systems/index.md) | Serving, KV cache, quantization, batching, cost, latency | Estimate cost/latency and cut them without losing quality |
+| [Evaluation & Safety](evaluation-safety/index.md) | Metrics, LLM-as-judge, regression gates, prompt injection, privacy, guardrails | Choose what to measure and keep untrusted input contained |
 | [Modeling & Classical ML](modeling-classical-ml/index.md) | Classical models, metrics, leakage, ranking | Know when a simpler model beats an LLM |
-| [Safety & Security](safety-security/index.md) | Prompt injection, privacy, poisoning, guardrails | Treat retrieved data and tools as untrusted |
+
+Empty categories are hidden from the sidebar until their first paper note lands. They remain
+reachable from this page.
 
 ## All paper notes
 
@@ -48,7 +49,9 @@ paper sits next to the questions it helps answer.
 ## Adding a paper
 
 1. Pick the category that matches the interview questions the paper helps answer.
-2. Put the note in `docs/papers/<category>/<slug>.md` and list it in that category's `.pages`
-   and `index.md`.
-3. Add the paper to the **All paper notes** table above.
-4. Follow the workflow and quality rules in `docs/papers/AGENTS.md` in the repository.
+2. Put the note in `docs/papers/<category>/<slug>.md`.
+3. List the paper in that category's `.pages` and add it to the category `index.md`. If this is
+   the category's first paper, remove `hide: true` from its `.pages` file and add the category
+   to `docs/papers/.pages`.
+4. Add the paper to the **All paper notes** table above.
+5. Follow the workflow and quality rules in `docs/papers/AGENTS.md` in the repository.

@@ -11,22 +11,26 @@ The `Papers` section is a study aid for interview preparation and applied AI eng
 covers AI, ML, and LLM papers that are widely cited, directly relevant to the interview domains,
 or useful for explaining decisions in the flagship projects.
 
-Notes are grouped by **interview domain**, not by year, venue, or popularity. Every paper must
-live in exactly one category folder:
+The site keeps six categories, chosen to match the interview domains for applied AI, ML, and LLM
+engineering roles. Every paper must live in exactly one category folder:
 
 | Folder | Category | Use for | Interview focus |
 | --- | --- | --- | --- |
 | `llm-fundamentals/` | LLM Fundamentals | Transformer architecture, attention, tokenization, context, sampling | Mechanism → production consequence |
-| `rag-retrieval/` | RAG & Retrieval | Embeddings, vector/hybrid search, chunking, reranking, long context | Debug retrieval; justify context packing |
-| `evaluation-reliability/` | Evaluation & Reliability | Metrics, LLM-as-judge, gold sets, error analysis, regression gates | Choose metrics and release gates |
-| `agents-tools/` | Agents & Tools | Tool use, planning, memory, multi-agent workflows, trajectory evals | Control blast radius and stop conditions |
+| `retrieval-agents/` | Retrieval & Agents | Embeddings, search, chunking, reranking, long context, tool use, planning, memory | Debug retrieval; pack context; control agent blast radius |
 | `training-adaptation/` | Training & Adaptation | Pretraining, scaling, fine-tuning, LoRA, distillation, alignment | Prompt vs RAG vs fine-tune trade-offs |
-| `systems-inference/` | Systems & Inference | Serving, KV cache, quantization, batching, latency, cost, observability | Estimate and reduce cost/latency safely |
+| `inference-systems/` | Inference & Systems | Serving, KV cache, quantization, batching, latency, cost, observability | Estimate and reduce cost/latency safely |
+| `evaluation-safety/` | Evaluation & Safety | Metrics, LLM-as-judge, gold sets, regression gates, prompt injection, privacy, guardrails | Choose metrics and release gates; contain untrusted input |
 | `modeling-classical-ml/` | Modeling & Classical ML | Classical supervised/unsupervised ML, metrics, leakage, ranking | When a simpler model beats an LLM |
-| `safety-security/` | Safety & Security | Prompt injection, privacy, poisoning, guardrails, red teaming | Untrusted input, least privilege, measurable safety |
 
-If a paper touches two categories, choose the category of the **decision it should change in an
-interview** and cross-link the related category page. Do not duplicate the page.
+Do not add new categories without an explicit request. If a paper touches two categories, choose
+the category of the **decision it should change in an interview** and cross-link the related
+category page. Do not duplicate the page.
+
+**Navigation visibility:** empty categories stay hidden from the sidebar (`hide: true` in their
+`.pages` file and omitted from `docs/papers/.pages`) while remaining reachable from
+`docs/papers/index.md`. When adding the first paper to a hidden category, remove `hide: true`
+from that category's `.pages` and add the category entry to `docs/papers/.pages`.
 
 - **Notes live here:** concepts, intuition, math, diagrams, visualizations, interview questions,
   limitations, and short inline snippets.
@@ -76,7 +80,7 @@ order:
 9. **Interview questions and answers** (at least 6), including common misconceptions.
 10. **Related notes and sources**, linking to related pages on this site, the paper, and any
     code labs in `monitus_code`. Use relative links with the extra folder depth, e.g.
-    `../../notes/interview-preparation.md` and `../rag-retrieval/index.md`.
+    `../../notes/interview-preparation.md` and `../retrieval-agents/index.md`.
 
 Aim for depth over length, but do not omit a required section to keep a page short.
 
@@ -151,8 +155,10 @@ Aim for depth over length, but do not omit a required section to keep a page sho
    - Add the page to `docs/papers/<category>/.pages` under that category.
    - Add the page to the list in `docs/papers/<category>/index.md`.
    - Add a row to **All paper notes** in `docs/papers/index.md`.
-   - Keep the category order in `docs/papers/.pages` and the top-level `Papers` entry in
-     `docs/.pages` unchanged unless a new category is explicitly requested.
+   - If this is the category's first paper, remove `hide: true` from the category `.pages` and
+     add the category to `docs/papers/.pages` in the category order shown in section 1.
+   - Keep the six-category structure and top-level `Papers` entry in `docs/.pages` unchanged
+     unless a new category is explicitly requested.
 8. **Build and review.** Run `venv/bin/mkdocs build -d /tmp/notes_build_check` and confirm there
    are no new errors or broken anchors. If the page uses MathJax, Mermaid, or JS, verify the
    rendered page in a browser.

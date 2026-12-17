@@ -1,4 +1,4 @@
-# Systems & Inference
+# Inference & Systems
 
 Papers about making models fast and affordable to serve: attention bottlenecks, KV caching,
 batching, quantization, caching, latency and cost budgets, observability, and production AI

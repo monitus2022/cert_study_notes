@@ -1,13 +1,17 @@
-# RAG & Retrieval
+# Retrieval & Agents
 
-Papers about finding the right context before generation: embeddings, vector and hybrid search,
-chunking, reranking, long-context behaviour, and evidence-grounded answering.
+Papers about finding the right context and acting on it: embeddings, vector and hybrid search,
+chunking, reranking, long-context behaviour, evidence-grounded answering, tool use, planning,
+memory, and multi-agent workflows.
 
 ## Interview focus
 
 - Debug retrieval before blaming the model: recall@k, hybrid search, reranking, stale indexes.
-- Explain context packing and position effects, including why a larger window is not a free pass.
-- Justify chunking and retrieval-unit choices from the questions users actually ask.
+- Justify chunking and context packing from the questions users actually ask, and explain
+  position effects in long contexts.
+- Decide when a deterministic workflow is better than an autonomous agent.
+- Design tool contracts with least privilege, idempotency, and clear stop conditions.
+- Evaluate the whole trajectory and explain how failures compound across steps.
 
 ## Paper notes
 
