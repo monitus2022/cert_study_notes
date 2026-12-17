@@ -62,7 +62,7 @@ plugins:
   - search
 
 extra_css:
-  - stylesheets/papers.css
+  - stylesheets/topics.css
 
 extra_javascript:
   - javascripts/attention-explorer.js
