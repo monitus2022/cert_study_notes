@@ -1,7 +1,7 @@
 nav:
   - Home: index.md
   - Notes: notes
-  - Papers: papers
+  - Topics: topics
   - Practice: practice
   - Projects: projects
   - Coding & SQL: coding
