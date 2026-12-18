@@ -26,12 +26,14 @@ access unless noted; paid certificates and optional credentials are never requir
 
 ## How topic hubs are organized
 
-- **Learning path:** an ordered set of resources with the type, rough time, and the specific idea
-  each resource is used for.
-- **Deep dives:** longer original notes inside the topic, such as paper deep dives with worked
-  math, diagrams, and interactive visualizations.
+- **Core path:** an ordered set of resources with the type, rough time, and the specific idea
+  each resource is used for. Each core path starts with the minimum set to learn first.
+- **Resource pages:** each external core resource has its own page with metadata and a source
+  link. Pages start as stubs until detailed notes are written.
 - **Core questions:** questions the topic should let you answer without notes.
 - **Related preparation:** links to existing notes, practice, projects, and tools on this site.
+
+Existing site notes are linked directly from topic hubs rather than duplicated.
 
 ## Related notes
 
@@ -42,7 +44,9 @@ access unless noted; paid certificates and optional credentials are never requir
 
 ## Adding or updating a topic
 
-1. Put hub content in `docs/topics/<topic>/index.md` and deep dives as sibling pages.
-2. List pages in `docs/topics/<topic>/.pages` and keep the topic order in `docs/topics/.pages`.
+1. Put hub content in `docs/topics/<topic>/index.md`.
+2. Put each core resource on its own page in the same folder and list the pages in
+   `docs/topics/<topic>/.pages`. Keep existing site notes linked directly instead of duplicating
+   them.
 3. Add resources only when they are verified, current, and paired with what to use them for.
 4. Follow the curation and writing rules in `docs/topics/AGENTS.md` in the repository.

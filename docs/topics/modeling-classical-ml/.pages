@@ -1,3 +1,6 @@
 title: Modeling & Classical ML
 nav:
   - index.md
+  - StatQuest: statquest.md
+  - Google Machine Learning Crash Course: google-ml-crash-course.md
+  - scikit-learn User Guide: scikit-learn-user-guide.md

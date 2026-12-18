@@ -1,3 +1,6 @@
 title: Training & Adaptation
 nav:
   - index.md
+  - Karpathy — Deep Dive into LLMs: karpathy-deep-dive-into-llms.md
+  - Hugging Face — LLM Course: hugging-face-llm-course.md
+  - "LoRA: Low-Rank Adaptation of Large Language Models": lora-paper.md
