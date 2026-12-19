@@ -1,3 +1,6 @@
 title: Evaluation & Safety
 nav:
   - index.md
+  - Hamel Husain — A Field Guide to Rapidly Improving AI Products: hamel-evals-guide.md
+  - OWASP Top 10 for LLM Applications: owasp-llm-top-10.md
+  - Simon Willison — Prompt Injection Series: simon-willison-prompt-injection.md

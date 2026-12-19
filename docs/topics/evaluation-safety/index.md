@@ -11,29 +11,22 @@ privacy and PII handling, guardrails, and red teaming.
 - How to distinguish retrieval, generation, grounding, and abstention failures.
 - Where LLM-as-judge is useful, and where it is biased or unreliable.
 - Why retrieved content and tool outputs should be treated as untrusted input.
-- How to place guardrails where they reduce blast radius, and measure over-refusal and
-  under-blocking together.
+- How to place guardrails where they reduce blast radius.
 
-## Learning path
+## Core path
 
 | Order | Resource | Type | Time | Use it for |
 | --- | --- | --- | --- | --- |
-| 1 | [Hamel Husain — A Field Guide to Rapidly Improving AI Products](https://hamel.dev/blog/posts/evals/) | Guide | ~1–2 h read | Error analysis, gold sets, evaluators, and an evaluation-driven workflow |
+| 1 | [Hamel Husain — A Field Guide to Rapidly Improving AI Products](hamel-evals-guide.md) | Guide | ~1–2 h read | Error analysis, gold sets, evaluators, and an evaluation-driven workflow |
 | 2 | [AI Engineering: Evaluation Methodology](../../notes/ai-engineering/04_3-evaluation-methodology.md) | Site notes | ~30 min | Core evaluation concepts and metric choices |
 | 3 | [AI Engineering: Evaluate AI Systems](../../notes/ai-engineering/05_4-evaluate-ai-systems.md) | Site notes | ~30 min | Turning evaluation into an operating workflow |
-| 4 | [DataTalksClub — LLM Zoomcamp](https://github.com/DataTalksClub/llm-zoomcamp) | Course | Selected modules | Hands-on retrieval and generation evaluation |
-| 5 | [DeepLearning.AI — Building and Evaluating Advanced RAG](https://www.deeplearning.ai/short-courses/building-evaluating-advanced-rag/) | Short course | ~2 h | Context relevance, groundedness, and answer relevance |
-| 6 | [DeepLearning.AI — Evaluating AI Agents](https://www.deeplearning.ai/short-courses/evaluating-ai-agents/) | Short course | ~2.5 h | Tracing, component evaluation, and agent experiment design |
-| 7 | [AI Engineering: Architecture and User Feedback](../../notes/ai-engineering/11_10-ai-engineering-architecture-and-user-feedback.md) | Site notes | ~30 min | Feedback loops, guardrails, and production architecture |
+| 4 | [DeepLearning.AI — Building and Evaluating Advanced RAG](../retrieval-agents/building-evaluating-advanced-rag.md) | Short course | ~2 h | Context relevance, groundedness, and answer relevance |
+| 5 | [DeepLearning.AI — Evaluating AI Agents](../retrieval-agents/evaluating-ai-agents.md) | Short course | ~2.5 h | Tracing, component evaluation, and agent experiment design |
+| 6 | [OWASP Top 10 for LLM Applications](owasp-llm-top-10.md) | Guide | ~30 min | Common LLM security risks |
+| 7 | [Simon Willison — Prompt Injection Series](simon-willison-prompt-injection.md) | Article series | Reference | Prompt injection examples and threat framing |
 
-Supplementary resources:
-
-- [O.W.L. Online evaluation](https://github.com/monitus2022/owl-online/blob/main/eval/README.md) — a worked example of separating retrieval, generation, grounding, and abstention failures.
-- [AI Engineer conference channel](https://www.youtube.com/@aiDotEngineer) — talks on evaluation, observability, and safety in production.
-
-## Deep dives
-
-No standalone deep dives in this topic yet. New notes will be listed here.
+The two DeepLearning.AI courses are listed under [Retrieval & Agents](../retrieval-agents/index.md)
+and linked here because evaluation is a core part of both.
 
 ## Core questions
 
@@ -44,12 +37,13 @@ No standalone deep dives in this topic yet. New notes will be listed here.
 - What should be a release-blocking regression gate?
 - Why is retrieved text an untrusted input for prompt injection?
 - How do you design guardrails that reduce blast radius without over-refusing?
-- How do you measure safety without hiding the false-positive rate?
 - What would you monitor online after launch?
 
 ## Related preparation
 
-- [Interview preparation](../../notes/interview-preparation.md)
+- [AI Engineering: Evaluation Methodology](../../notes/ai-engineering/04_3-evaluation-methodology.md)
+- [AI Engineering: Evaluate AI Systems](../../notes/ai-engineering/05_4-evaluate-ai-systems.md)
+- [AI Engineering: Architecture and User Feedback](../../notes/ai-engineering/11_10-ai-engineering-architecture-and-user-feedback.md)
 - [Projects: O.W.L. Online](../../projects/owl-online/index.md)
 - [Practice](../../practice/index.md)
-- [AI Engineering: Evaluation Methodology](../../notes/ai-engineering/04_3-evaluation-methodology.md)
+- [Interview preparation](../../notes/interview-preparation.md)

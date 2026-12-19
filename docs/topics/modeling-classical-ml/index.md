@@ -12,22 +12,14 @@ beats an LLM.
 - How to establish a baseline and decide whether a simpler model is enough.
 - How to rank, calibrate, and monitor a deployed classical model.
 
-## Learning path
+## Core path
 
 | Order | Resource | Type | Time | Use it for |
 | --- | --- | --- | --- | --- |
-| 1 | [StatQuest](https://www.youtube.com/@statquest) | Video channel | Self-paced | Visual refreshers on statistics, classical ML, and neural networks |
-| 2 | [Google Machine Learning Crash Course](https://developers.google.com/machine-learning/crash-course) | Course | Several hours | Supervised learning, metrics, overfitting, and leakage |
-| 3 | [scikit-learn User Guide](https://scikit-learn.org/stable/user_guide.html) | Documentation | Reference | Practical model selection, pipelines, metrics, and preprocessing |
+| 1 | [StatQuest](statquest.md) | Video channel | Refresh | Statistics, classical ML, and neural network refreshers |
+| 2 | [Google Machine Learning Crash Course](google-ml-crash-course.md) | Course | Several hours | Supervised learning, metrics, overfitting, and leakage |
+| 3 | [scikit-learn User Guide](scikit-learn-user-guide.md) | Documentation | Reference | Practical pipelines, metrics, preprocessing, and model selection |
 | 4 | [AI Engineering: Dataset Engineering](../../notes/ai-engineering/09_8-dataset-engineering.md) | Site notes | ~30 min | Dataset quality, coverage, and evaluation data |
-
-Supplementary resources:
-
-- [AI Engineering: Evaluation Methodology](../../notes/ai-engineering/04_3-evaluation-methodology.md) — metric choices that transfer to classical models.
-
-## Deep dives
-
-No standalone deep dives in this topic yet. New notes will be listed here.
 
 ## Core questions
 
@@ -37,12 +29,12 @@ No standalone deep dives in this topic yet. New notes will be listed here.
 - What is data leakage, and how can it hide inside feature engineering?
 - How do you validate a model on time-ordered or grouped data?
 - How do you calibrate scores that feed a ranking or threshold decision?
-- How do you explain a model's predictions to a non-technical stakeholder?
 - How do you monitor a deployed classical model for drift and quality regression?
 
 ## Related preparation
 
 - [AI Engineering: Dataset Engineering](../../notes/ai-engineering/09_8-dataset-engineering.md)
+- [AI Engineering: Evaluation Methodology](../../notes/ai-engineering/04_3-evaluation-methodology.md)
 - [Coding & SQL](../../coding/index.md)
 - [Practice](../../practice/index.md)
 - [Interview preparation](../../notes/interview-preparation.md)

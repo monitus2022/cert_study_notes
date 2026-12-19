@@ -1,3 +1,8 @@
 title: Retrieval & Agents
 nav:
   - index.md
+  - DataTalksClub — LLM Zoomcamp: llm-zoomcamp.md
+  - DeepLearning.AI — Building and Evaluating Advanced RAG: building-evaluating-advanced-rag.md
+  - DeepLearning.AI — Evaluating AI Agents: evaluating-ai-agents.md
+  - Hugging Face — Agents Course: hugging-face-agents-course.md
+  - Anthropic — Building Effective Agents: anthropic-building-effective-agents.md

@@ -17,6 +17,7 @@ in exactly one topic folder:
 
 | Folder | Topic | Use for | Core question |
 | --- | --- | --- | --- |
+| `math-foundations/` | Math Foundations | Linear algebra, calculus, probability, statistics, optimization math | What mathematical ideas explain how a model learns? |
 | `llm-fundamentals/` | LLM Fundamentals | Transformer architecture, attention, tokenization, context, sampling | How does the mechanism work, and what does it cost? |
 | `retrieval-agents/` | Retrieval & Agents | Embeddings, search, chunking, reranking, long context, tool use, planning, memory | How do you retrieve the right context and keep an agent contained? |
 | `training-adaptation/` | Training & Adaptation | Pretraining, scaling, fine-tuning, LoRA, distillation, alignment | When do you prompt, use RAG, or fine-tune? |
@@ -63,20 +64,37 @@ requiring every deep dive to exist yet. A hub must include, in roughly this orde
 1. **Overview:** two or three sentences on what the topic covers and why it matters in applied
    systems.
 2. **What to be able to explain:** a short list of concrete outcomes.
-3. **Learning path:** an ordered Markdown table with columns:
+3. **Core path:** an ordered Markdown table with columns:
    `Order | Resource | Type | Time | Use it for`.
-   - `Resource` links to the official source or the site note.
-   - `Type` is one of `Video`, `Course`, `Course lecture`, `Short course`, `Paper deep dive`,
-     `Site notes`, `Documentation`, `Guide`, `Talks`, etc.
+   - Start with the minimal core set; add more resources only when justified.
+   - `Resource` links to the resource's page in the topic folder, or directly to an existing site
+     note when one already covers the resource. Do not duplicate existing site notes.
+   - `Type` is one of `Video`, `Video series`, `Course`, `Course lecture`, `Short course`,
+     `Paper`, `Paper deep dive`, `Site notes`, `Documentation`, `Guide`, `Article`, `Talks`, etc.
    - `Time` is a rough estimate (`~25 min`, `~2 h`, `Several hours`, `Reference`, `Varies`).
    - `Use it for` states the exact idea or output, not generic praise.
-4. **Supplementary resources:** optional links with a brief note on when to use them.
-5. **Deep dives:** links to original deep-dive pages in the folder; if none, say so explicitly.
-6. **Core questions:** 6–12 questions a reader should be able to answer without notes.
-7. **Related preparation:** links to existing notes, practice, projects, and tools using relative
+4. **Core questions:** 6–12 questions a reader should be able to answer without notes.
+5. **Related preparation:** links to existing notes, practice, projects, and tools using relative
    paths, e.g. `../../notes/interview-preparation.md`.
 
-## 4. Deep-dive and paper page structure
+## 4. Resource pages and deep dives
+
+Every external core resource has its own page at `docs/topics/<topic>/<slug>.md`.
+
+### Resource page (stub)
+
+Until detailed notes are written, a resource page contains only:
+
+1. A title.
+2. A metadata table with **Source**, **Type**, **Provider**, **Topic** (`[Topic Name](index.md)`),
+   and **Status** (`stub`).
+3. A short admonition saying notes are not written yet and pointing to the source link.
+
+Do not add explanations, summaries, or study notes to a stub page until that work is explicitly
+requested. Pages that are also deep dives use the full structure below and a status of `processed`
+or `reviewed`.
+
+### Deep-dive and paper page
 
 Longer original notes (especially paper deep dives) live as sibling pages under the topic folder
 at `docs/topics/<topic>/<slug>.md` and must include, in roughly this order:
@@ -174,17 +192,19 @@ Topic hubs are curated paths, not link dumps. Before adding a resource:
 
 ## 8. Workflow for adding or updating content
 
-### A. Add or update a resource in a topic hub
+### A. Add or update a resource
 
 1. Confirm which topic answers the resource's core question.
 2. Verify the URL, author/provider, type, rough time, access terms, and the exact outcome the
    resource serves.
-3. Add or update the row in the topic hub's **Learning path** table, or in **Supplementary
-   resources** if it is optional.
-4. Check for broken or duplicate links and whether an existing site note should be linked instead.
-5. If the resource changes what the topic covers, update **What to be able to explain** and
+3. Check for broken or duplicate links and whether an existing site note should be linked instead.
+4. If the resource is new and external, create a stub page in `docs/topics/<topic>/` with the
+   metadata table from section 4 and add it to `docs/topics/<topic>/.pages`.
+5. Add or update the row in the topic hub's **Core path** table, linking to the new resource page
+   or the existing site note.
+6. If the resource changes what the topic covers, update **What to be able to explain** and
    **Core questions** so they stay consistent.
-6. Run the build and review the rendered page.
+7. Run the build and review the rendered page.
 
 ### B. Add a deep-dive note
 
@@ -201,10 +221,9 @@ Topic hubs are curated paths, not link dumps. Before adding a resource:
 6. **Verify.** Run arithmetic checks for worked examples and quick tests for any code examples.
    Check JS syntax (`node --check docs/javascripts/*.js` if Node is available).
 7. **Update navigation and links.**
-   - Add the page to `docs/topics/<topic>/.pages`.
-   - Link it from the topic hub's **Deep dives** section.
-   - Add a row to **Deep dives and worked notes** in `docs/topics/index.md` if it is a substantial
-     standalone deep dive.
+   - Add the page to `docs/topics/<topic>/.pages` if it is not already there.
+   - Link it from the topic hub's **Core path** table.
+   - Do not list individual deep dives on `docs/topics/index.md`; its table only lists topics.
    - Keep the topic order in `docs/topics/.pages` and the top-level `Topics` entry in
      `docs/.pages` unchanged unless explicitly requested.
 8. **Build and review.** Run `venv/bin/mkdocs build -d /tmp/notes_build_check` and confirm there
@@ -224,11 +243,13 @@ Topic hubs are curated paths, not link dumps. Before adding a resource:
 
 Before considering a topic hub change done:
 
-- [ ] The topic hub has an objective overview, outcomes, ordered learning path, deep-dive links,
-      core questions, and related preparation.
-- [ ] Learning-path rows include resource, type, rough time, and specific use.
+- [ ] The topic hub has an objective overview, outcomes, ordered core path, core questions, and
+      related preparation.
+- [ ] Core-path rows include resource, type, rough time, and specific use.
+- [ ] Every external core resource has its own page, listed in `.pages`, and linked from the hub.
+- [ ] Resource stub pages contain metadata and a source link only, with status `stub`.
 - [ ] Links are verified, official where possible, and free unless marked.
-- [ ] Deep dives are linked from the hub and listed in `.pages`.
+- [ ] Existing site notes are linked directly rather than duplicated.
 - [ ] Topic order and top-level `Topics` navigation remain consistent.
 
 Before considering a deep dive done:

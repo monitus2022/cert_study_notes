@@ -11,30 +11,15 @@ reliability.
 - Why the Transformer block pairs attention with an FFN, residual connections, and LayerNorm.
 - How encoder-only, decoder-only, and encoder-decoder models differ.
 - How prefill and decode differ, what the KV cache stores, and why context length affects cost.
-- How tokenization, sampling parameters, and context windows affect model behaviour.
 
-## Learning path
+## Core path
 
 | Order | Resource | Type | Time | Use it for |
 | --- | --- | --- | --- | --- |
-| 1 | [3Blue1Brown — Transformers, the tech behind LLMs (Ch. 5)](https://www.youtube.com/watch?v=wjZofJX0v4M) | Video | ~25 min | Embeddings, the residual stream, and the Transformer block layout |
-| 2 | [3Blue1Brown — Attention in transformers, step-by-step (Ch. 6)](https://www.youtube.com/watch?v=eMlx5fFNoYc) | Video | ~25 min | Visual intuition for Q, K, V, attention weights, and multiple heads |
-| 3 | [MIT 6.S191 — Lecture 2: RNNs, Transformers, and Attention](https://introtodeeplearning.com/) | Course lecture | ~1.5 h | A structured pass from recurrence to attention and Transformers |
-| 4 | [Attention Is All You Need](attention-is-all-you-need.md) | Paper deep dive | ~45 min | The original equations, worked numeric example, architecture, and results |
-| 5 | [Karpathy — Let's build GPT from scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) | Video | ~2 h | Seeing tokenization, attention, and generation implemented end to end |
-
-Supplementary resources:
-
-- [Karpathy — Neural Networks: Zero to Hero](https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ) — code-first build-up from neural networks to GPT.
-- [Karpathy — Deep Dive into LLMs like ChatGPT](https://www.youtube.com/watch?v=7xTGNNLPyMI) — the broader training and behaviour stack; use selected sections.
-- [Stanford CS25: Transformers United](https://www.youtube.com/playlist?list=PLoROMvodv4rNiJRchCzutFw5ItR_Z27CM) — seminar breadth for later reading.
-- [Stanford CS224N](https://web.stanford.edu/class/cs224n/) — academic NLP lectures and notes; use the Transformer lectures selectively.
-
-## Deep dives
-
-- [Attention Is All You Need](attention-is-all-you-need.md) — self-attention, multi-head attention,
-  positional encodings, and why recurrence was replaced. Includes a worked numeric example, a
-  Mermaid architecture diagram, and interactive attention and positional-encoding visuals.
+| 1 | [3Blue1Brown — Transformers and Attention](3blue1brown-transformers-and-attention.md) | Video series | ~50 min | Embeddings, residual stream, Q/K/V, attention weights, and multiple heads |
+| 2 | [MIT 6.S191 — Lecture 2: RNNs, Transformers, and Attention](mit-6s191-lecture-2.md) | Course lecture | ~1.5 h | A structured pass from recurrence to attention and Transformers |
+| 3 | [Attention Is All You Need](attention-is-all-you-need.md) | Paper deep dive | ~45 min | The original equations, worked numeric example, architecture, and results |
+| 4 | [Karpathy — Let's Build GPT from Scratch](karpathy-lets-build-gpt.md) | Video | ~2 h | Seeing tokenization, attention, and generation implemented end to end |
 
 ## Core questions
 
@@ -47,7 +32,6 @@ Supplementary resources:
 - How do encoder-only, decoder-only, and encoder-decoder models differ?
 - What happens during prefill versus decode?
 - What does the KV cache store, and what is its memory cost?
-- Why is long context expensive, and what do temperature and top-p change?
 
 ## Related preparation
 

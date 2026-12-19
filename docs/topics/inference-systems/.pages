@@ -1,3 +1,6 @@
 title: Inference & Systems
 nav:
   - index.md
+  - DeepLearning.AI — Fast & Efficient LLM Inference with vLLM: vllm-inference-course.md
+  - "PagedAttention: Efficient Memory Management for LLM Serving": paged-attention-paper.md
+  - LLM Inference Arithmetic: llm-inference-arithmetic.md
