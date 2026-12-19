@@ -1,6 +1,7 @@
 title: Topics
 nav:
   - index.md
+  - Math Foundations: math-foundations
   - LLM Fundamentals: llm-fundamentals
   - Retrieval & Agents: retrieval-agents
   - Training & Adaptation: training-adaptation

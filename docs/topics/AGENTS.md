@@ -17,6 +17,7 @@ in exactly one topic folder:
 
 | Folder | Topic | Use for | Core question |
 | --- | --- | --- | --- |
+| `math-foundations/` | Math Foundations | Linear algebra, calculus, probability, statistics, optimization math | What mathematical ideas explain how a model learns? |
 | `llm-fundamentals/` | LLM Fundamentals | Transformer architecture, attention, tokenization, context, sampling | How does the mechanism work, and what does it cost? |
 | `retrieval-agents/` | Retrieval & Agents | Embeddings, search, chunking, reranking, long context, tool use, planning, memory | How do you retrieve the right context and keep an agent contained? |
 | `training-adaptation/` | Training & Adaptation | Pretraining, scaling, fine-tuning, LoRA, distillation, alignment | When do you prompt, use RAG, or fine-tune? |
@@ -222,8 +223,7 @@ Topic hubs are curated paths, not link dumps. Before adding a resource:
 7. **Update navigation and links.**
    - Add the page to `docs/topics/<topic>/.pages` if it is not already there.
    - Link it from the topic hub's **Core path** table.
-   - Add a row to **Deep dives and worked notes** in `docs/topics/index.md` if it is a substantial
-     standalone deep dive.
+   - Do not list individual deep dives on `docs/topics/index.md`; its table only lists topics.
    - Keep the topic order in `docs/topics/.pages` and the top-level `Topics` entry in
      `docs/.pages` unchanged unless explicitly requested.
 8. **Build and review.** Run `venv/bin/mkdocs build -d /tmp/notes_build_check` and confirm there
