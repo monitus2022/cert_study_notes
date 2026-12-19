@@ -466,6 +466,363 @@
   font-weight: 600;
 }
 
+/* Linear algebra transformation explorer */
+
+.md-typeset .la-explorer {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.5rem;
+  padding: 0.9rem 1rem;
+  margin: 1.25rem 0;
+  background: var(--md-default-bg-color);
+}
+
+.md-typeset .la-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.md-typeset .la-presets button {
+  font: inherit;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  background: transparent;
+  color: var(--md-default-fg-color);
+  cursor: pointer;
+}
+
+.md-typeset .la-presets button:hover,
+.md-typeset .la-presets button:focus-visible {
+  border-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .la-presets button[aria-pressed="true"] {
+  background: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: #ffffff;
+}
+
+.md-typeset .la-hint,
+.md-typeset .la-readout,
+.md-typeset .la-note {
+  font-size: 0.7rem;
+  line-height: 1.5;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .la-hint {
+  margin: 0.25rem 0 0.65rem;
+}
+
+.md-typeset .la-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 310px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.md-typeset .la-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  background: var(--md-default-bg-color);
+}
+
+.md-typeset .la-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  margin-top: 0.45rem;
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .la-swatch {
+  display: inline-block;
+  width: 1.1rem;
+  margin-right: 0.25rem;
+  vertical-align: middle;
+  border-top: 2px solid var(--md-default-fg-color--light);
+}
+
+.md-typeset .la-swatch.orig {
+  border-top-style: dashed;
+}
+
+.md-typeset .la-swatch.e1 {
+  border-top-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .la-swatch.e2 {
+  border-top-color: var(--md-accent-fg-color);
+}
+
+.md-typeset .la-swatch.v {
+  border-top-color: var(--md-default-fg-color);
+}
+
+.md-typeset .la-controls {
+  display: grid;
+  gap: 0.42rem;
+}
+
+.md-typeset .la-slider {
+  display: grid;
+  grid-template-columns: 1.25rem minmax(0, 1fr) 2.4rem;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0;
+  font-size: 0.72rem;
+}
+
+.md-typeset .la-slider code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.78rem;
+}
+
+.md-typeset .la-slider input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .la-slider output {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .la-readout {
+  margin: 0.45rem 0 0;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.md-typeset .la-note {
+  margin: 0.25rem 0 0;
+  font-style: italic;
+}
+
+.md-typeset .la-fallback {
+  margin-top: 0.65rem;
+  font-size: 0.72rem;
+}
+
+.md-typeset .la-fallback summary {
+  cursor: pointer;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .la-fallback table {
+  margin-top: 0.5rem;
+  font-size: 0.68rem;
+}
+
+.md-typeset .la-grid-orig {
+  stroke: var(--md-default-fg-color--lightest);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 4;
+  fill: none;
+}
+
+.md-typeset .la-grid-trans {
+  stroke: var(--md-primary-fg-color);
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+  fill: none;
+}
+
+.md-typeset .la-axis {
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1;
+  fill: none;
+}
+
+.md-typeset .la-basis-orig {
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+.md-typeset .la-vector-e1 {
+  stroke: var(--md-primary-fg-color);
+  stroke-width: 2.6;
+  fill: none;
+}
+
+.md-typeset .la-vector-e2 {
+  stroke: var(--md-accent-fg-color);
+  stroke-width: 2.6;
+  fill: none;
+}
+
+.md-typeset .la-vector-v {
+  stroke: var(--md-default-fg-color);
+  stroke-width: 2.2;
+  fill: none;
+}
+
+.md-typeset .la-label {
+  font-family: var(--md-text-font-family, sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--md-default-fg-color);
+  stroke: var(--md-default-bg-color);
+  stroke-width: 3px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+.md-typeset .la-label-e1 {
+  fill: var(--md-primary-fg-color);
+}
+
+.md-typeset .la-label-e2 {
+  fill: var(--md-accent-fg-color);
+}
+
+.md-typeset .la-marker-e1 {
+  fill: var(--md-primary-fg-color);
+}
+
+.md-typeset .la-marker-e2 {
+  fill: var(--md-accent-fg-color);
+}
+
+.md-typeset .la-marker-v {
+  fill: var(--md-default-fg-color);
+}
+
+/* Static linear algebra figures */
+
+.md-typeset .la-figure {
+  margin: 1rem 0;
+  overflow-x: auto;
+}
+
+.md-typeset .la-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 520px;
+}
+
+.md-typeset .la-figure.is-dot svg,
+.md-typeset .la-figure.is-eigen svg {
+  min-width: 360px;
+}
+
+.md-typeset .la-figure-title {
+  font-size: 12px;
+  font-weight: 600;
+  fill: var(--md-default-fg-color);
+}
+
+.md-typeset .la-figure-axis {
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1;
+  fill: none;
+}
+
+.md-typeset .la-figure-unit {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.md-typeset .la-figure-area {
+  fill: var(--md-primary-fg-color);
+  fill-opacity: 0.2;
+  stroke: var(--md-primary-fg-color);
+  stroke-width: 1.8;
+}
+
+.md-typeset .la-figure-area.is-singular {
+  fill-opacity: 0.08;
+  stroke: var(--md-accent-fg-color);
+}
+
+.md-typeset .la-figure-vector {
+  stroke: var(--md-primary-fg-color);
+  stroke-width: 2;
+  fill: none;
+}
+
+.md-typeset .la-figure-vector.alt {
+  stroke: var(--md-accent-fg-color);
+}
+
+.md-typeset .la-figure-vector.is-value {
+  stroke: var(--md-default-fg-color);
+  stroke-width: 2.2;
+}
+
+.md-typeset .la-figure-dashed {
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.1;
+  stroke-dasharray: 4 3;
+  fill: none;
+}
+
+.md-typeset .la-figure-arc {
+  fill: none;
+  stroke: var(--md-default-fg-color);
+  stroke-width: 1.4;
+}
+
+.md-typeset .la-figure-label {
+  font-size: 11px;
+  fill: var(--md-default-fg-color);
+  stroke: var(--md-default-bg-color);
+  stroke-width: 3px;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+.md-typeset .la-eigen-unit {
+  fill: none;
+  stroke: var(--md-default-fg-color--light);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 3;
+}
+
+.md-typeset .la-eigen-ellipse {
+  fill: var(--md-primary-fg-color);
+  fill-opacity: 0.16;
+  stroke: var(--md-primary-fg-color);
+  stroke-width: 1.8;
+}
+
+@media screen and (max-width: 700px) {
+  .md-typeset .la-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .md-typeset .la-canvas {
+    max-width: 320px;
+    margin: 0 auto;
+  }
+
+  .md-typeset .la-legend {
+    justify-content: center;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .md-typeset .la-explorer {
+    padding: 0.7rem;
+  }
+}
+
 @media screen and (max-width: 600px) {
   .md-typeset .token-demo,
   .md-typeset .temp-lab {

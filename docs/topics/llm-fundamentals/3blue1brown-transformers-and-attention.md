@@ -158,8 +158,8 @@ The video's geometric picture is that training arranges these vectors so that us
 relationships become directions in the space. A classic illustration is:
 
 $$
-\text{embedding}(\text{king}) - \text{embedding}(\text{man})
-+ \text{embedding}(\text{woman})
+\text{embedding}(\text{king}) - \text{embedding}(\text{man}) +
+\text{embedding}(\text{woman})
 \approx \text{embedding}(\text{queen})
 $$
 

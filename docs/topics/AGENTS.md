@@ -81,6 +81,22 @@ requiring every deep dive to exist yet. A hub must include, in roughly this orde
 
 Every external core resource has its own page at `docs/topics/<topic>/<slug>.md`.
 
+### Multi-part video series
+
+When one series is too long for a single page, keep the series page as a short **landing page** and
+split the notes into one page per coherent part:
+
+- The landing page keeps the series metadata, a big-picture diagram, a part map with chapter ranges
+  and lengths, series-level limitations, and links to every part.
+- Each part page starts with a metadata table that links back to the series page and lists its
+  chapters, length, topic, and status. Then it covers one coherent idea, includes its own worked
+  example or visual, and ends with a short self-check and a link to the next part.
+- Name part files with a stable series prefix and a part number, for example
+  `3blue1brown-linear-algebra-2-transformations.md`.
+- List the landing page and every part in `docs/topics/<topic>/.pages` in order, ideally as a nested
+  navigation section.
+- The topic hub's **Core path** row still links to the series landing page, not to each part.
+
 ### Resource page (stub)
 
 Until detailed notes are written, a resource page contains only:
@@ -247,6 +263,7 @@ Before considering a topic hub change done:
       related preparation.
 - [ ] Core-path rows include resource, type, rough time, and specific use.
 - [ ] Every external core resource has its own page, listed in `.pages`, and linked from the hub.
+- [ ] Long series use a landing page plus part pages, all listed in `.pages` in order.
 - [ ] Resource stub pages contain metadata and a source link only, with status `stub`.
 - [ ] Links are verified, official where possible, and free unless marked.
 - [ ] Existing site notes are linked directly rather than duplicated.
