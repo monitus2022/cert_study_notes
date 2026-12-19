@@ -1,7 +1,14 @@
 title: Math Foundations
 nav:
   - index.md
-  - 3Blue1Brown — Essence of Linear Algebra: 3blue1brown-linear-algebra.md
+  - 3Blue1Brown — Essence of Linear Algebra:
+      - Overview: 3blue1brown-linear-algebra.md
+      - Part 1 — Vectors and Basis: 3blue1brown-linear-algebra-1-vectors-and-basis.md
+      - Part 2 — Transformations and Composition: 3blue1brown-linear-algebra-2-transformations.md
+      - Part 3 — Determinants, Inverses, and Rank: 3blue1brown-linear-algebra-3-determinants-and-rank.md
+      - Part 4 — Dot Products and Duality: 3blue1brown-linear-algebra-4-dot-products.md
+      - Part 5 — Change of Basis and Eigenvectors: 3blue1brown-linear-algebra-5-eigenvectors.md
+      - Part 6 — Abstract Spaces and Geometry Extras: 3blue1brown-linear-algebra-6-abstract-spaces.md
   - 3Blue1Brown — Essence of Calculus: 3blue1brown-calculus.md
   - 3Blue1Brown — Neural Networks, Ch. 1–4: 3blue1brown-neural-networks.md
   - StatQuest — Statistics Fundamentals: statquest-statistics-fundamentals.md

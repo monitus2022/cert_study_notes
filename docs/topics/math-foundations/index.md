@@ -17,7 +17,7 @@ path uses only 3Blue1Brown and StatQuest, with a condensed neural-network check 
 
 | Order | Resource | Type | Time | Use it for |
 | --- | --- | --- | --- | --- |
-| 1 | [3Blue1Brown — Essence of Linear Algebra](3blue1brown-linear-algebra.md) | Video series | ~3 h | Vectors, matrices, dot products, transformations, eigenvectors |
+| 1 | [3Blue1Brown — Essence of Linear Algebra](3blue1brown-linear-algebra.md) | Video series | ~3 h | Vectors, matrices, determinants, dot products, eigenvectors (6 parts) |
 | 2 | [3Blue1Brown — Essence of Calculus](3blue1brown-calculus.md) | Video series | ~3 h | Derivatives, chain rule, integrals, and gradients |
 | 3 | [3Blue1Brown — Neural Networks, Ch. 1–4](3blue1brown-neural-networks.md) | Video series, condensed | ~1 h | Weights, loss, gradient descent, backpropagation, and the calculus behind them |
 | 4 | [StatQuest — Statistics Fundamentals](statquest-statistics-fundamentals.md) | Video series | Selected ~2–3 h | Distributions, expectation, variance, conditional probability, Bayes, maximum likelihood |
