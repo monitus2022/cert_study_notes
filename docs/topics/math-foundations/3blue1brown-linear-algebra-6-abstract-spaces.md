@@ -248,22 +248,6 @@ The geometry extras are optional. Use cross products and Cramer's rule when you 
 want the determinant-based view of linear systems; skip them if your goal is applied LLM
 engineering and you already understand the core chapters.
 
-## Common pitfalls
-
-- **"A cross product is just another dot product."** The dot product returns a scalar measuring
-  alignment; the cross product in 3D returns a vector perpendicular to both inputs, with length
-  equal to a parallelogram area.
-- **"The cross product works in every dimension."** The familiar cross product is specific to
-  three dimensions (with a related exceptional case in seven dimensions). It is not the general
-  way to combine vectors in $\mathbb{R}^n$.
-- **"A zero determinant means no solution."** A singular system can have no solution or infinitely
-  many; the determinant tells you that the coefficient matrix is not invertible.
-- **"Cramer's rule is how numerical solvers work."** It is a conceptual formula; large systems are
-  solved with factorisation and elimination for speed and stability.
-- **"A vector space has to be a space of arrows."** The axioms define the structure; arrows,
-  lists, matrices, functions, and polynomials can all be examples.
-- **"Any subset of a vector space is a vector space."** Closure, zero, and additive inverses are
-  easy to violate; subspaces have to satisfy the rules themselves.
 
 ## Check yourself
 

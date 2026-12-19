@@ -252,19 +252,6 @@ not extracted from a trained model.
 - **Projections.** Removing a direction from an activation or embedding is a projection calculation
   built from dot products.
 
-## Common pitfalls
-
-- **"Dot product is cosine similarity."** Only after normalising both vectors; raw dot products
-  increase with vector length.
-- **"Orthogonal means independent for every set of vectors."** Nonzero orthogonal vectors are
-  always linearly independent, but independent vectors do not have to be orthogonal.
-- **"A negative dot product means the vectors are wrong or unrelated."** It means the angle is
-  greater than 90°; the directions point apart, which can be meaningful (for example, opposite
-  sentiment directions).
-- **"Duality is a different kind of multiplication."** It is the same dot product viewed as a
-  linear map to numbers.
-- **"Scaling by $\sqrt{d_k}$ is part of the dot product's definition."** It is an implementation
-  choice for keeping attention scores from growing with dimension.
 
 ## Check yourself
 

@@ -68,5 +68,6 @@ extra_javascript:
   - javascripts/attention-explorer.js
   - javascripts/transformer-concepts.js
   - javascripts/linear-algebra-explorer.js
+  - javascripts/vector-explorer.js
   - javascripts/mathjax.js
   - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js

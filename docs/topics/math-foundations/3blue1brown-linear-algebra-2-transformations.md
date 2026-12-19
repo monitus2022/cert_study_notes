@@ -341,17 +341,6 @@ the linear transformation makes the geometry easier to reason about.
 - When reading `d_model → d_k`, remember that a rectangular matrix changes dimension, and its
   columns still tell you what happens to each input direction.
 
-## Common pitfalls
-
-- **"Apply the matrices left to right."** In $BA$, $A$ acts first. Read compositions from the
-  input side toward the output side.
-- **"Matrix multiplication commutes."** Generally $AB \ne BA$. Rotations and stretches in
-  different orders produce different maps.
-- **"A matrix with the same determinant must be the same map."** $AR$ and $RA$ have the same
-  determinant but send vectors to different places.
-- **"A linear layer is linear."** With a bias term it is affine; only the weight matrix is linear.
-- **"Rectangular matrices cannot be multiplied or understood."** Rectangular matrices are maps
-  between different dimensions; the columns still give the images of the input basis.
 
 ## Check yourself
 
