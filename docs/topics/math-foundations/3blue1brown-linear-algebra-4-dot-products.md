@@ -23,21 +23,27 @@ and attention.
 
 ## The dot product measures alignment
 
-For $\mathbf{u} = (u_1, u_2)$ and $\mathbf{v} = (v_1, v_2)$:
+For $\mathbf{u} = (u_1, u_2)$ and $\mathbf{v} = (v_1, v_2)$, the numerical dot product pairs the
+coordinates, multiplies, and adds:
 
 $$
 \mathbf{u}\cdot\mathbf{v} = u_1v_1 + u_2v_2
 = \|\mathbf{u}\|\,\|\mathbf{v}\|\cos\theta,
 $$
 
-where $\theta$ is the angle between the vectors. The sign tells you the relationship:
+where $\theta$ is the angle between the vectors. The video first defines the coordinate sum, then
+interprets it geometrically: project one vector onto the line through the other and multiply the
+projection's length by the length of the vector you projected onto. The angle form on the right is
+the standard equivalent restatement.
+
+The sign tells you the relationship:
 
 - **Positive:** the vectors point in broadly similar directions.
 - **Zero:** the vectors are perpendicular.
 - **Negative:** the vectors point in broadly opposite directions.
 
-The algebraic form is easy to compute; the geometric form explains what the result means. Both are
-the same quantity.
+The coordinate form is easy to compute; the projection form explains what the result means. Part of
+the video's goal is to show why these two very different-looking procedures agree.
 
 Some basic properties follow directly from the component formula:
 
@@ -48,6 +54,21 @@ Some basic properties follow directly from the component formula:
 
 The last property says that a vector's length squared is its dot product with itself, which is why
 the norm is written $\|\mathbf{u}\| = \sqrt{\mathbf{u}\cdot\mathbf{u}}$.
+
+### Why order does not matter
+
+The projection picture looks asymmetric: projecting $\mathbf{w}$ onto $\mathbf{v}$ and multiplying
+by $\|\mathbf{v}\|$ seems like a different procedure from projecting $\mathbf{v}$ onto $\mathbf{w}$
+and multiplying by $\|\mathbf{w}\|$. The video explains why both give the same number:
+
+- If the two vectors have the same length, the two procedures are mirror images, so symmetry gives
+  the same result.
+- Scaling one vector, say $\mathbf{v}$ by 2, doubles the dot product either way. In the first
+  procedure the target vector doubles in length; in the second, the projected vector doubles in
+  length. The factor of 2 lands in the product in both cases.
+
+That geometric argument matches the algebraic symmetry $\mathbf{u}\cdot\mathbf{v} =
+\mathbf{v}\cdot\mathbf{u}$.
 
 Because $\cos\theta$ always lies between $-1$ and $1$, the geometry implies the **Cauchy–Schwarz
 inequality**:
@@ -157,8 +178,12 @@ $$
 \mathbf{w}\cdot\mathbf{x} = ax + by.
 $$
 
-The chapter's **duality** insight is that every linear map from $\mathbb{R}^2$ to $\mathbb{R}$ has
-this form. To see why, write any input in the standard basis:
+The chapter calls this **duality**. The video defines the correspondence in both directions: the
+dual of a vector is the linear transformation to the number line that it encodes, and the dual of a
+linear map from a space to the number line is the unique vector that represents it. Uniqueness
+follows because the map is fixed by its two basis values $L(\mathbf{e}_1)$ and $L(\mathbf{e}_2)$.
+
+To see why every such map has this form, write any input in the standard basis:
 
 $$
 \mathbf{x} = x\mathbf{e}_1 + y\mathbf{e}_2.
@@ -187,6 +212,27 @@ If $\mathbf{w}$ is a unit vector, the dot product is exactly the signed projecti
 the map doubles the projection. Changing the length of $\mathbf{w}$ scales the linear map; changing
 its direction changes which direction the map measures.
 
+### The diagonal number-line picture
+
+The video's signature explanation answers a question the coordinate formula leaves open: why does
+pairing coordinates and adding have anything to do with projection?
+
+Draw a copy of the number line diagonally through the plane, with 0 at the origin. Let
+$\hat{\mathbf{u}}$ be the unit vector whose tip sits at 1 on that line. Projecting every vector
+straight onto this diagonal line defines a linear map from the plane to the numbers. Follow the
+basis vectors to find its 1×2 matrix:
+
+- $\hat{\imath}$ and $\hat{\mathbf{u}}$ are both unit vectors. By symmetry, projecting
+  $\hat{\imath}$ onto the line through $\hat{\mathbf{u}}$ has the same signed length as projecting
+  $\hat{\mathbf{u}}$ onto the x-axis, which is just the x-coordinate $u_x$ of
+  $\hat{\mathbf{u}}$. So the first column is $u_x$.
+- The same symmetry for $\hat{\jmath}$ gives the second column $u_y$.
+
+The matrix is therefore $\begin{bmatrix} u_x & u_y \end{bmatrix}$, and multiplying by it is exactly
+the dot product with $\hat{\mathbf{u}}$. Scaling $\hat{\mathbf{u}}$ by 3 scales every output by 3,
+so dotting with a non-unit vector projects onto that vector and multiplies the projection length by
+the vector's length. That is why the projection picture and the coordinate sum agree.
+
 ### Rows of a matrix are dot products
 
 Stacking several linear maps to numbers gives a matrix. A row of a matrix $\mathbf{w}^\top$ paired
@@ -208,8 +254,9 @@ x + 2y
 $$
 
 In a linear layer, each output component is a weighted sum of the inputs; that is exactly a dot
-product between a weight row and the input vector. Duality is the geometric reason rows and columns
-describe the same matrix from two complementary viewpoints.
+product between a weight row and the input vector. This row-wise view extends the video's 1×2 case:
+stacking several linear maps to numbers as rows turns one matrix-vector product into several dot
+products at once.
 
 ## Cosine similarity and attention
 
@@ -226,8 +273,11 @@ scores.
 
 In a Transformer, each attention score compares a query vector with a key vector through a dot
 product, $q_i \cdot k_j$. The standard implementation also divides by $\sqrt{d_k}$ before the
-softmax; that scaling is a separate numerical detail covered in the
-[Attention Is All You Need deep dive](../llm-fundamentals/attention-is-all-you-need.md).
+softmax. That scaling is a separate numerical detail: for roughly unit-variance components, the
+variance of a $d_k$-dimensional dot product grows with $d_k$, and dividing by $\sqrt{d_k}$ keeps
+the scores in a range where softmax does not saturate. The
+[Attention Is All You Need deep dive](../llm-fundamentals/attention-is-all-you-need.md) covers the
+full mechanism.
 
 A tiny illustrative score calculation: with $q = (2, 1)$, key $k_1 = (1, 2)$, and key
 $k_2 = (-1, 1)$:
@@ -252,6 +302,21 @@ not extracted from a trained model.
 - **Projections.** Removing a direction from an activation or embedding is a projection calculation
   built from dot products.
 
+
+## Video checkpoints
+
+Official captions were checked against this page on 2026-12-20. These links point to where each idea
+is developed in the video.
+
+| Topic | Video anchor |
+| --- | --- |
+| Numerical dot product and the projection interpretation | [Ch. 9, 00:51](https://www.youtube.com/watch?v=LyGKycYT2v0&t=51s) and [01:24](https://www.youtube.com/watch?v=LyGKycYT2v0&t=84s) |
+| Why order does not matter | [Ch. 9, 02:11](https://www.youtube.com/watch?v=LyGKycYT2v0&t=131s) |
+| Linear maps to the number line | [Ch. 9, 05:19](https://www.youtube.com/watch?v=LyGKycYT2v0&t=319s) |
+| Diagonal number line and the symmetry argument | [Ch. 9, 08:58](https://www.youtube.com/watch?v=LyGKycYT2v0&t=538s) |
+| Matrix entries equal the unit vector's coordinates | [Ch. 9, 10:01](https://www.youtube.com/watch?v=LyGKycYT2v0&t=601s) |
+| Non-unit vectors and scaling the projection | [Ch. 9, 10:34](https://www.youtube.com/watch?v=LyGKycYT2v0&t=634s) |
+| Duality defined in both directions | [Ch. 9, 12:12](https://www.youtube.com/watch?v=LyGKycYT2v0&t=732s) |
 
 ## Check yourself
 

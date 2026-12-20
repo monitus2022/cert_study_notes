@@ -26,16 +26,27 @@ matrices all follow from the same picture.
 
 ## What makes a transformation linear?
 
-A **linear transformation** $T$ maps vectors to vectors and respects addition and scaling:
+A **transformation** is a function that takes in a vector and returns a vector. The video uses
+"transformation" instead of "function" to suggest watching every input vector move to its output:
+a grid of points is squished, stretched, or rotated around the plane.
+
+Visually, the video calls a 2D transformation **linear** when two properties hold: straight lines
+stay straight (they do not curve), and the origin stays fixed. Globally, this means grid lines stay
+parallel and evenly spaced. Checking only the horizontal and vertical grid lines is not enough —
+the video shows a nonlinear map that keeps those two families of lines straight while curving a
+diagonal line.
+
+Formally, a linear transformation $T$ respects addition and scaling:
 
 $$
 T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v}), \qquad
 T(c\mathbf{u}) = cT(\mathbf{u}).
 $$
 
-Setting $c = 0$ shows that any linear transformation must send the zero vector to zero:
-$T(\mathbf{0}) = \mathbf{0}$. In two dimensions, linearity forces every grid line to stay straight
-and evenly spaced, parallel lines to stay parallel, and the origin to remain fixed.
+Setting $c = 0$ gives $T(\mathbf{0}) = T(0\mathbf{u}) = 0T(\mathbf{u}) = \mathbf{0}$, so a linear
+transformation must fix the origin. The visual and algebraic definitions describe the same maps in
+two dimensions: linearity keeps lines straight and parallel and evenly spaced, with the origin
+fixed.
 
 Linearity also means the transformation is completely determined by what it does to a basis.
 Every input is a linear combination of basis vectors:
@@ -88,12 +99,16 @@ y\begin{bmatrix} b \\ d \end{bmatrix}
 $$
 
 In words: **apply the transformation by taking a linear combination of its columns**, using the
-input coordinates as weights. The top row computes two output coordinates from the same input; the
-columns tell you what the transformation does to the elementary directions.
+input coordinates as weights. Each row computes one output coordinate from both inputs; the columns
+tell you what the transformation does to the elementary directions.
 
 Because $A\mathbf{e}_1$ is the first column and $A\mathbf{e}_2$ is the second column, the matrix is
 uniquely determined by the two images. There is no extra data hiding in the other entries: entry
 $a$ is the x-component of where $\mathbf{e}_1$ lands, and entry $c$ is its y-component.
+
+If the two columns are linearly dependent — one is a scalar multiple of the other — the two basis
+vectors land on the same line. The transformation then squishes all of 2D space onto that line.
+The **Singular** preset in the explorer below shows this collapse.
 
 ## Worked numeric example
 
@@ -222,8 +237,8 @@ $$
 (BA)_{ij} = \sum_k B_{ik} A_{kj}.
 $$
 
-The columns of $BA$ are $A$ applied to each column of $B$: the image of each basis vector under
-both transformations. Equivalently, for any vector $\mathbf{x}$,
+The columns of $BA$ are $B$ applied to each column of $A$: the image of each basis vector under
+both transformations, with $A$ acting first. Equivalently, for any vector $\mathbf{x}$,
 
 $$
 (BA)\mathbf{x} = B(A\mathbf{x}).
@@ -234,7 +249,9 @@ $p \times q$ matrix $B$ can multiply a $q \times r$ matrix $A$, producing a $p \
 The inner size $q$ disappears.
 
 Matrix multiplication is associative, $(AB)C = A(BC)$, and has an identity matrix $I$ with
-$IA = AI = A$. It is generally **not commutative**.
+$IA = AI = A$. It is generally **not commutative**. Associativity becomes almost obvious in the
+transformation picture: both $(AB)C$ and $A(BC)$ mean "apply $C$, then $B$, then $A$"; only the
+grouping of the bookkeeping changes, not the order of the transformations.
 
 ### Worked composition
 
@@ -278,7 +295,23 @@ so four 90° rotations return every vector to where it started.
 ## Three dimensions and rectangular matrices
 
 Chapter 5 repeats the same picture in three dimensions. A 3×3 matrix sends the three standard basis
-vectors to its three columns, and the determinant measures signed volume scaling. For example,
+vectors $\hat{\imath}, \hat{\jmath}, \hat{k}$ to its three columns. The video's worked example is a
+90° rotation about the y-axis:
+
+$$
+R_y = \begin{bmatrix}
+0 & 0 & 1 \\
+0 & 1 & 0 \\
+-1 & 0 & 0
+\end{bmatrix},
+$$
+
+so $\hat{\imath} \mapsto (0, 0, -1)$, $\hat{\jmath} \mapsto (0, 1, 0)$, and
+$\hat{k} \mapsto (1, 0, 0)$. This is a genuinely non-diagonal 3D transformation. Composing such
+matrices is important in computer graphics and robotics, where a complicated 3D rotation can be
+built from simpler rotations.
+
+For a diagonal example, the determinant measures signed volume scaling:
 
 $$
 M = \begin{bmatrix} 2 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 1 \end{bmatrix}
@@ -287,8 +320,9 @@ $$
 stretches the x-axis by 2, the y-axis by 3, and leaves the z-axis unchanged. Its determinant is
 $2 \cdot 3 \cdot 1 = 6$, so volumes grow by a factor of 6.
 
-Chapter 8 explains a rectangular matrix as a map between spaces of different dimensions. A 3×2
-matrix maps $\mathbb{R}^2$ to $\mathbb{R}^3$. For example,
+Chapter 8 explains a rectangular matrix as a map between *different* spaces: the input and output
+spaces are not the same copy of $\mathbb{R}^n$. A 3×2 matrix maps $\mathbb{R}^2$ to $\mathbb{R}^3$.
+For example,
 
 $$
 E = \begin{bmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 1 \end{bmatrix}
@@ -303,9 +337,14 @@ y\begin{bmatrix} 0 \\ 1 \\ 1 \end{bmatrix}
 = \begin{bmatrix} x \\ y \\ x + y \end{bmatrix}.
 $$
 
-The columns are the images of the two input basis vectors. The output lies on the plane
-$z = x + y$ in $\mathbb{R}^3$, so the map lands in a 2D slice of 3D space. A matrix does not have
-to be square to be a perfectly good linear transformation.
+The columns are the images of the two input basis vectors. All outputs lie on the plane
+$z = x + y$ inside $\mathbb{R}^3$; this plane is the **column space** of $E$. Because the column
+space is 2D, the same dimension as the input space, the 3×2 matrix is **full rank**.
+
+The other direction works the same way. A 2×3 matrix starts with three basis vectors and lands them
+in a 2D space, mapping $\mathbb{R}^3$ onto a plane; a 1×2 matrix maps $\mathbb{R}^2$ to the number
+line. That last case is exactly a linear map from 2D vectors to numbers, which Part 4 connects to
+the dot product. A matrix does not have to be square to be a perfectly good linear transformation.
 
 ### Shapes tell the story
 
@@ -315,6 +354,8 @@ to be square to be a perfectly good linear transformation.
 | Linear layer | `d_out × d_in` | `d_in` | `d_out` | `W x` |
 | Attention projection | `d_k × d_model` | `d_model` | `d_k` | `W^Q x` |
 | 2D to 3D embedding | `3 × 2` | 2 | 3 | `E` above |
+| 3D to 2D projection | `2 × 3` | 3 | 2 | maps onto a plane |
+| Vector to number | `1 × 2` | 2 | 1 | dot product with a row |
 | Composition `BA` | `p × r` | `r` | `p` | shape `p × q` times `q × r` |
 
 ## Linear layers versus affine layers
@@ -341,6 +382,21 @@ the linear transformation makes the geometry easier to reason about.
 - When reading `d_model → d_k`, remember that a rectangular matrix changes dimension, and its
   columns still tell you what happens to each input direction.
 
+
+## Video checkpoints
+
+Official captions were checked against this page on 2026-12-20. These links point to where each idea
+is developed in the videos.
+
+| Topic | Video anchor |
+| --- | --- |
+| Transformations as functions and moving points | [Ch. 3, 00:47](https://www.youtube.com/watch?v=kYB8IZa5AuE&t=47s) |
+| Visual test for linearity and its grid-line caveat | [Ch. 3, 02:39](https://www.youtube.com/watch?v=kYB8IZa5AuE&t=159s) |
+| Columns are where the basis vectors land | [Ch. 3, 03:48](https://www.youtube.com/watch?v=kYB8IZa5AuE&t=228s) |
+| Composition reads right to left | [Ch. 4, 03:56](https://www.youtube.com/watch?v=XkY2DOUCWMU&t=236s) |
+| Columns of a product and associativity | [Ch. 4, 06:31](https://www.youtube.com/watch?v=XkY2DOUCWMU&t=391s) and [08:55](https://www.youtube.com/watch?v=XkY2DOUCWMU&t=535s) |
+| Three-dimensional transformations | [Ch. 5, 02:17](https://www.youtube.com/watch?v=rHLEWRxRGiM&t=137s) |
+| Rectangular matrices between dimensions | [Ch. 8, 01:23](https://www.youtube.com/watch?v=v8VSDg_WQlA&t=83s) and [03:13](https://www.youtube.com/watch?v=v8VSDg_WQlA&t=193s) |
 
 ## Check yourself
 
