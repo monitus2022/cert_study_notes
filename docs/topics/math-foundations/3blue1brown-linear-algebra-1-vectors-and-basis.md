@@ -11,8 +11,11 @@
 ## What this part covers
 
 The first two chapters establish the objects the rest of the series moves around: vectors, linear
-combinations, spans, independence, bases, and coordinates. The goal is to make "coordinates" mean
-something precise, because every later matrix calculation depends on a choice of basis.
+combinations, spans, independence, bases, and coordinates. The video opens with three perspectives
+on a vector: arrows from physics, ordered lists from computer science, and the mathematician's
+abstract "anything you can add and scale" view, which is deferred to Part 6. The goal here is to make
+"coordinates" mean something precise, because every later matrix calculation depends on a choice of
+basis.
 
 ## Chapters
 
@@ -23,26 +26,35 @@ something precise, because every later matrix calculation depends on a choice of
 
 ## Vectors are arrows and lists
 
-A vector has two equivalent pictures:
+The video introduces three perspectives on a vector:
 
 - **Geometrically**, it is an arrow with a length and a direction.
-- **Algebraically**, it is a list of coordinates in a chosen basis.
+- **Algebraically**, it is an ordered list of numbers. In a chosen coordinate system, those numbers
+  are the vector's coordinates in a basis.
+- **Abstractly**, it is any object with a sensible notion of addition and scalar multiplication
+  (the mathematician's view, developed in Part 6).
 
-In two dimensions with the standard coordinates:
+The video treats arrows and lists as equally valid and focuses on translating between them. In two
+dimensions with the standard coordinates:
 
 $$
 \mathbf{v} = \begin{bmatrix} x \\ y \end{bmatrix}.
 $$
 
-The list is not the vector itself; it is the vector's coordinates **in a chosen basis**. The usual
-choice is the standard basis:
+The entries are not intrinsic to the arrow: Chapter 2 stresses that any numerical description of a
+vector depends on an implicit choice of basis. The usual choice is the standard basis:
 
 $$
 \mathbf{e}_1 = \begin{bmatrix} 1 \\ 0 \end{bmatrix}, \qquad
 \mathbf{e}_2 = \begin{bmatrix} 0 \\ 1 \end{bmatrix}.
 $$
 
-The length (or norm) of a vector is the Pythagorean distance from the origin:
+The videos call these basis vectors $\hat{\imath}$ and $\hat{\jmath}$; this page writes
+$\mathbf{e}_1$ and $\mathbf{e}_2$ to emphasise that the basis is a choice. Linear algebra also
+keeps vectors rooted at the origin, except when placing arrows tip to tail for addition.
+
+The video describes a vector by its length and direction. In coordinates, the length (or norm) is
+the Pythagorean distance from the origin:
 
 $$
 \|\mathbf{v}\| = \sqrt{x^2 + y^2}.
@@ -52,7 +64,9 @@ For example, $\|(2, 1)\| = \sqrt{2^2 + 1^2} = \sqrt{5}$.
 
 ### Addition and scaling
 
-Vector addition places arrows tip to tail, and scalar multiplication stretches or flips an arrow:
+Vector addition places arrows tip to tail; the video notes that this is "pretty much the only time"
+vectors are allowed to stray from the origin. Scalar multiplication stretches, shrinks, or reverses
+an arrow:
 
 $$
 \begin{bmatrix} x_1 \\ y_1 \end{bmatrix} +
@@ -219,7 +233,9 @@ $$
 c_1\mathbf{v}_1 + c_2\mathbf{v}_2 + \cdots + c_k\mathbf{v}_k.
 $$
 
-The weights $c_i$ are scalars. For example:
+The weights $c_i$ are scalars. Fixing one scalar and varying the other makes the tip of the
+combination trace a straight line, which is one way the video motivates the word *linear*. For
+example:
 
 $$
 2\begin{bmatrix} 1 \\ 0 \end{bmatrix} -
@@ -235,8 +251,16 @@ $$
 = \left\{ c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k : c_i \in \mathbb{R} \right\}.
 $$
 
-A set of vectors is **linearly independent** if the only way to combine them to get the zero vector
-is to use all zero weights:
+One nonzero vector spans a line; two independent vectors in $\mathbb{R}^3$ span a flat plane through
+the origin; adding a third vector off that plane reaches every point in $\mathbb{R}^3$. If all the
+vectors are zero, the span is just the origin. When thinking about a whole collection of vectors,
+the video often represents each vector by the point at its tip, so a span becomes a line, a plane,
+or the whole space.
+
+A set of vectors is **linearly dependent** when at least one vector is redundant: removing it does
+not change the span, or equivalently some nonzero weights produce the zero vector. A set is
+**linearly independent** if the only way to combine it to get the zero vector is to use all zero
+weights:
 
 $$
 c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k = \mathbf{0}
@@ -244,9 +268,7 @@ c_1\mathbf{v}_1 + \cdots + c_k\mathbf{v}_k = \mathbf{0}
 c_1 = \cdots = c_k = 0.
 $$
 
-If some nonzero weights also produce zero, the set is **linearly dependent**: at least one vector
-can be written using the others. A **basis** is a linearly independent set whose span is the whole
-space.
+A **basis** is a linearly independent set whose span is the whole space.
 
 ### Why a basis gives unique coordinates
 
@@ -420,6 +442,21 @@ basis.
 - **Projection is a change of representation.** PCA and other projections rewrite data in a new
   basis chosen for a useful property, such as capturing variance.
 
+
+## Video checkpoints
+
+Official captions were checked against this page on 2026-12-20. These links point to where each idea
+is developed in the videos.
+
+| Topic | Video anchor |
+| --- | --- |
+| Three perspectives on a vector | [Ch. 1, 00:20](https://www.youtube.com/watch?v=fNk_zzaMoSs&t=20s) |
+| Tip-to-tail addition and coordinate-wise addition | [Ch. 1, 04:48](https://www.youtube.com/watch?v=fNk_zzaMoSs&t=288s) |
+| Scaling by a scalar | [Ch. 1, 06:54](https://www.youtube.com/watch?v=fNk_zzaMoSs&t=414s) |
+| Coordinates depend on the chosen basis | [Ch. 2, 02:56](https://www.youtube.com/watch?v=k7RM-ot2NWY&t=176s) |
+| Linear combinations and span | [Ch. 2, 03:02](https://www.youtube.com/watch?v=k7RM-ot2NWY&t=182s) |
+| Spans in three dimensions | [Ch. 2, 06:36](https://www.youtube.com/watch?v=k7RM-ot2NWY&t=396s) |
+| Dependence, independence, and basis | [Ch. 2, 08:30](https://www.youtube.com/watch?v=k7RM-ot2NWY&t=510s) |
 
 ## Check yourself
 

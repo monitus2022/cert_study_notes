@@ -36,6 +36,9 @@ replacement for a proof-based or numerical linear algebra course.
 | [Part 5 — Change of Basis and Eigenvectors](3blue1brown-linear-algebra-5-eigenvectors.md) | 13–15 | ~43 min | Coordinate changes, eigenvectors, eigenvalues, diagonalisation |
 | [Part 6 — Abstract Spaces and Geometry Extras](3blue1brown-linear-algebra-6-abstract-spaces.md) | 10–12, 16 | ~51 min | Cross products, Cramer's rule, general vector spaces |
 
+Each part page includes a **Video checkpoints** table that links its main claims to timestamps in
+the official captions, so you can check the notes against the source.
+
 ## The big picture
 
 ```mermaid

@@ -127,7 +127,14 @@ $$
 A(c\mathbf{v}) = cA\mathbf{v} = c\lambda\mathbf{v} = \lambda(c\mathbf{v}).
 $$
 
-So an eigenvector is a direction, and the eigenvalue is the factor attached to it.
+So an eigenvector is a direction, and the eigenvalue is the factor attached to it. In 3D, this gives
+a useful way to understand a rotation: any vector on the axis of rotation stays on its own span, so
+it is an eigenvector, and because rotations do not stretch lengths, the corresponding eigenvalue is
+1. Finding that eigenvector reveals the axis of rotation.
+
+The converse can also happen: a single eigenvalue may have more than a line of eigenvectors. The
+matrix that scales every vector by 2 has only eigenvalue 2, but every nonzero vector in the plane is
+an eigenvector for it.
 
 ### Finding eigenvalues from the characteristic equation
 
@@ -196,23 +203,36 @@ The vector $(1, 1)$ is stretched by 3; $(1, -1)$ is fixed.
 
 ### The 2×2 shortcut
 
-Chapter 15 notes that for a 2×2 matrix, the characteristic equation can be written directly from
-the trace and determinant:
+Chapter 15's goal is to compute 2×2 eigenvalues directly, without first expanding the
+characteristic polynomial. Let
+
+$$
+m = \frac{\operatorname{tr}(A)}{2}, \qquad p = \det(A).
+$$
+
+The two eigenvalues are then
+
+$$
+\lambda = m \pm \sqrt{m^2 - p}.
+$$
+
+This is the mean-product formula for two numbers. The trace is the sum of the eigenvalues, so their
+mean is the mean of the diagonal entries, $m$. Their product is the determinant, $p$. Writing the
+two numbers as $m \pm d$, their product is $m^2 - d^2 = p$, so $d = \sqrt{m^2 - p}$.
+
+For $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$, $m = 4/2 = 2$ and $p = 3$, giving
+$\lambda = 2 \pm \sqrt{4 - 3} = 3, 1$. Equivalently, the same calculation is the trace-determinant
+form of the characteristic equation:
 
 $$
 \lambda^2 - \operatorname{tr}(A)\lambda + \det(A) = 0,
-\qquad \operatorname{tr}(A) = a + d.
+\qquad \lambda_1 + \lambda_2 = \operatorname{tr}(A),
+\qquad \lambda_1\lambda_2 = \det(A).
 $$
 
-This works because the coefficient of $\lambda$ is $-(a+d)$ and the constant term is
-$ad - bc$. It is a useful check even if you derive the eigenvalues by other methods. In general,
-
-$$
-\lambda_1 + \lambda_2 = \operatorname{tr}(A), \qquad
-\lambda_1\lambda_2 = \det(A).
-$$
-
-For $A$, trace $= 4$ and determinant $= 3$, giving $\lambda^2 - 4\lambda + 3 = 0$, exactly as above.
+The video also notes that the mean-product formula solves any monic quadratic
+$x^2 + bx + c = 0$: its roots have mean $-b/2$ and product $c$. The advantage is not just fewer
+symbols; the mean and product can be read directly from the matrix.
 
 ## Visual: unit circle to ellipse
 
@@ -238,8 +258,10 @@ lies along the eigenvector (1, 1) and is stretched by 3; the minor axis lies alo
 unchanged. The arrows mark those eigenvector directions.</p>
 
 The picture explains why eigenvalues are useful: in the eigenvector basis, the matrix becomes
-diagonal. A circle becomes an ellipse whose axes are the eigenvectors, scaled by the absolute values
-of the eigenvalues.
+diagonal. For this symmetric matrix, a circle becomes an ellipse whose axes are the eigenvectors,
+scaled by the absolute values of the eigenvalues. Do not generalise the axis statement to every
+matrix: for a general non-symmetric matrix, the semi-axis lengths of the image ellipse are the
+singular values, and its axes need not align with the eigenvectors.
 
 ## Diagonalisation and repeated transformations
 
@@ -291,10 +313,11 @@ Not every matrix is diagonalisable over the real numbers:
   spanned by $(1, 0)$. There is no basis of eigenvectors, so $S$ is not diagonalisable.
 - **Complex eigenvalues.** A 90° rotation $R = \begin{bmatrix} 0 & -1 \\ 1 & 0 \end{bmatrix}$ has
   characteristic equation $\lambda^2 + 1 = 0$, with eigenvalues $\lambda = \pm i$. No real direction
-  is fixed because the rotation turns every line. Complex eigenvalues capture rotation plus
-  scaling; this is useful but beyond the visual chapter.
-- **Symmetric matrices behave nicely.** If a real matrix is symmetric ($A^\top = A$), its
-  eigenvectors can be chosen orthogonal and its eigenvalues are real.
+  is fixed because the rotation turns every line. Complex eigenvalues capture rotation plus scaling;
+  this is useful but beyond the visual chapter.
+
+A useful contrast: if a real matrix is symmetric ($A^\top = A$), its eigenvalues are real and its
+eigenvectors can be chosen orthogonal. That is why covariance matrices behave so well in PCA.
 
 ## A small PCA-style example
 
@@ -340,6 +363,22 @@ eigenvectors are orthogonal; PCA uses them as a new basis ordered by eigenvalue.
 - **Coordinate changes.** Feature transforms and projections are change-of-basis operations; the
   same map can be simple in one basis and messy in another.
 
+
+## Video checkpoints
+
+Official captions were checked against this page on 2026-12-20. These links point to where each idea
+is developed in the videos.
+
+| Topic | Video anchor |
+| --- | --- |
+| Change-of-basis matrix translates coordinates | [Ch. 13, 05:18](https://www.youtube.com/watch?v=P2LTAUO1TdA&t=318s) |
+| Same transformation in a new basis: $P^{-1}AP$ | [Ch. 13, 11:04](https://www.youtube.com/watch?v=P2LTAUO1TdA&t=664s) |
+| Eigenvectors and eigenvalues defined | [Ch. 14, 03:22](https://www.youtube.com/watch?v=PFDu9oVAE-g&t=202s) |
+| 3D rotation axis as an eigenvector | [Ch. 14, 04:07](https://www.youtube.com/watch?v=PFDu9oVAE-g&t=247s) |
+| Characteristic equation from $\det(A - \lambda I) = 0$ | [Ch. 14, 07:29](https://www.youtube.com/watch?v=PFDu9oVAE-g&t=449s) |
+| Complex eigenvalues | [Ch. 14, 11:22](https://www.youtube.com/watch?v=PFDu9oVAE-g&t=682s) |
+| Eigenbasis and diagonalisation | [Ch. 14, 15:37](https://www.youtube.com/watch?v=PFDu9oVAE-g&t=937s) |
+| Trace, determinant, and the $m \pm \sqrt{m^2 - p}$ shortcut | [Ch. 15, 02:03](https://www.youtube.com/watch?v=e50Bj7jn9IQ&t=123s) and [04:25](https://www.youtube.com/watch?v=e50Bj7jn9IQ&t=265s) |
 
 ## Check yourself
 

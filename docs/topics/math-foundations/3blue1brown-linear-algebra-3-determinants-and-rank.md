@@ -30,9 +30,12 @@ $$
 $$
 
 Geometrically, $|\det(A)|$ is the factor by which $A$ scales area (or volume in higher
-dimensions). A negative determinant also flips orientation. A zero determinant means the
-transformation squashes space onto a line or point, so distinct inputs collapse together and no
-inverse can exist.
+dimensions). The video motivates this by watching the unit square resting on the basis vectors:
+because grid lines stay parallel and evenly spaced, every grid square scales by the same factor,
+and arbitrary regions inherit that factor by approximating them with tiny squares. A negative
+determinant also flips orientation. A zero determinant means the transformation squashes space onto
+a lower-dimensional subspace: a line or point in 2D, and a plane, line, or point in 3D. Distinct
+inputs then collapse together, so no inverse can exist.
 
 For $A = \begin{bmatrix} 2 & 1 \\ 1 & 2 \end{bmatrix}$:
 
@@ -55,6 +58,18 @@ Area triples, and the determinant is positive, so orientation is preserved.
   square tilts into a parallelogram of the same area.
 - **Singular matrix:** $S = \begin{bmatrix} 1 & 2 \\ 1 & 2 \end{bmatrix}$ has determinant 0.
   Area collapses to zero.
+
+### Three dimensions: cube to parallelepiped
+
+In 3D, focus on the unit cube whose edges are the basis vectors $\hat{\imath}, \hat{\jmath},
+\hat{k}$. Its volume is 1, and the transformation warps it into a slanted parallelepiped. The
+determinant is the volume of that parallelepiped, so it gives the factor by which every volume is
+scaled. A zero determinant collapses 3D space onto a plane, a line, or a point.
+
+Orientation in 3D is tracked by the right-hand rule: point your right forefinger along
+$\hat{\imath}$ and middle finger along $\hat{\jmath}$; your thumb points along $\hat{k}$. If the
+same right-hand check still works after the transformation, the determinant is positive; if only
+the left hand works, orientation flipped and the determinant is negative.
 
 Two useful identities follow from the geometry:
 
@@ -112,17 +127,21 @@ nonzero. This is the linear-algebra version of "invert the map to recover the in
 ### Column space, null space, and rank
 
 The **column space** is the set of all possible outputs $A\mathbf{x}$. It is the span of the
-columns of $A$. The **rank** is the dimension of the column space.
+columns of $A$. The **rank** is the dimension of the column space. When the rank equals the number
+of columns $n$, the matrix is **full rank**. Notice that the zero vector is always in the column
+space because linear transformations keep the origin fixed.
 
-The **null space** is the set of inputs sent to zero: $A\mathbf{x} = \mathbf{0}$. Its dimension is
-called the **nullity**. For an $m \times n$ matrix, the rank-nullity theorem says
+The **null space** — also called the **kernel** — is the set of inputs sent to zero:
+$A\mathbf{x} = \mathbf{0}$. Its dimension is called the **nullity**. For an $m \times n$ matrix, the
+rank-nullity theorem says
 
 $$
 \operatorname{rank}(A) + \operatorname{nullity}(A) = n,
 $$
 
-where $n$ is the number of input columns. In words: every input dimension either survives into the
-output or is collapsed into the null space.
+where $n$ is the number of columns (the input dimension). In words: every input dimension either
+survives into the output or is collapsed into the null space. The video focuses on the geometry
+rather than computation; it explicitly does not cover Gaussian elimination or row-echelon methods.
 
 ### A singular example
 
@@ -228,6 +247,22 @@ area is zero and information is lost.</p>
   directions. If a projection has rank lower than the input dimension, those directions cannot be
   recovered from the output.
 
+
+## Video checkpoints
+
+Official captions were checked against this page on 2026-12-20. These links point to where each idea
+is developed in the videos.
+
+| Topic | Video anchor |
+| --- | --- |
+| Determinant as an area scale factor | [Ch. 6, 02:28](https://www.youtube.com/watch?v=Ip3X9LOh2dk&t=148s) |
+| Zero determinant and collapse | [Ch. 6, 03:08](https://www.youtube.com/watch?v=Ip3X9LOh2dk&t=188s) |
+| Negative determinant and orientation | [Ch. 6, 04:32](https://www.youtube.com/watch?v=Ip3X9LOh2dk&t=272s) |
+| 3D volume and the right-hand rule | [Ch. 6, 06:04](https://www.youtube.com/watch?v=Ip3X9LOh2dk&t=364s) and [06:58](https://www.youtube.com/watch?v=Ip3X9LOh2dk&t=418s) |
+| Solving $A\mathbf{x} = \mathbf{b}$ as finding an input | [Ch. 7, 02:47](https://www.youtube.com/watch?v=uQhTuRlWMxw&t=167s) |
+| Inverse as running the transformation in reverse | [Ch. 7, 04:15](https://www.youtube.com/watch?v=uQhTuRlWMxw&t=255s) |
+| Column space, rank, and null space | [Ch. 7, 09:16](https://www.youtube.com/watch?v=uQhTuRlWMxw&t=556s) and [10:32](https://www.youtube.com/watch?v=uQhTuRlWMxw&t=632s) |
+| Why a singular system can still have solutions | [Ch. 7, 07:26](https://www.youtube.com/watch?v=uQhTuRlWMxw&t=446s) |
 
 ## Check yourself
 
