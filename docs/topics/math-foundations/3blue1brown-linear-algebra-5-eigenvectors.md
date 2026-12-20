@@ -340,21 +340,6 @@ eigenvectors are orthogonal; PCA uses them as a new basis ordered by eigenvalue.
 - **Coordinate changes.** Feature transforms and projections are change-of-basis operations; the
   same map can be simple in one basis and messy in another.
 
-## Common pitfalls
-
-- **"Eigenvectors are unique."** Any nonzero scalar multiple is the same eigenvector direction;
-  algorithms normalize them for display and computation.
-- **"Eigenvalues change when you change basis."** Similar matrices $P^{-1}AP$ have the same
-  eigenvalues and determinant. The eigenvector coordinates change, not the eigenvalues.
-- **"Every matrix has a full basis of eigenvectors."** Repeated eigenvalues can have too few
-  independent eigenvectors, and real matrices can have complex eigenvalues.
-- **"Eigenvectors are always orthogonal."** For symmetric matrices, yes (with suitable
-  normalisation); for general matrices, no.
-- **"PCA just picks the original features with largest variance."** PCA chooses new directions
-  (eigenvectors of the covariance matrix), which are generally linear combinations of the original
-  features.
-- **"The order of eigenvectors doesn't matter."** The order matters if you align them with
-  coordinates or compare components; PCA conventionally orders by descending eigenvalue.
 
 ## Check yourself
 

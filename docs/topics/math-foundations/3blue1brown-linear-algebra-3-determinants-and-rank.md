@@ -228,19 +228,6 @@ area is zero and information is lost.</p>
   directions. If a projection has rank lower than the input dimension, those directions cannot be
   recovered from the output.
 
-## Common pitfalls
-
-- **"Zero determinant means the system has no solution."** It means the matrix is not invertible:
-  a linear system with a singular matrix can have no solution or infinitely many solutions.
-- **"Negative determinant means negative area."** Area is non-negative; a negative determinant
-  means orientation flips. The area scale is $|\det(A)|$.
-- **"Small entries mean a matrix is near-singular."** A matrix can have large entries and still be
-  nearly singular if its columns are close to parallel. Conditioning depends on the ratio of
-  directions, not just the size of entries.
-- **"Rank is about rows only."** Rank counts the dimension of the column space and equals the
-  dimension of the row space; row rank and column rank agree.
-- **"A nonzero null space only happens for weird matrices."** It happens whenever columns are
-  dependent, including duplicate or proportional features.
 
 ## Check yourself
 

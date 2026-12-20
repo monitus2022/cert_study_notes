@@ -720,6 +720,16 @@
   min-width: 360px;
 }
 
+.md-typeset .la-figure.is-coordinates svg {
+  min-width: 680px;
+}
+
+.md-typeset .la-figure-grid {
+  stroke: var(--md-default-fg-color--lightest);
+  stroke-width: 0.8;
+  fill: none;
+}
+
 .md-typeset .la-figure-title {
   font-size: 12px;
   font-weight: 600;
@@ -800,6 +810,34 @@
   fill-opacity: 0.16;
   stroke: var(--md-primary-fg-color);
   stroke-width: 1.8;
+}
+
+/* Match collapsible question callouts to the site palette */
+
+.md-typeset .admonition.question,
+.md-typeset details.question {
+  border-color: var(--md-primary-fg-color);
+  border-width: 0.05rem;
+}
+
+.md-typeset .admonition.question:focus-within,
+.md-typeset details.question:focus-within {
+  box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--md-primary-fg-color) 18%, transparent);
+}
+
+.md-typeset .question > .admonition-title,
+.md-typeset .question > summary {
+  background-color: color-mix(in srgb, var(--md-primary-fg-color) 12%, transparent);
+}
+
+.md-typeset .question > .admonition-title::before,
+.md-typeset .question > summary::before {
+  background-color: var(--md-primary-fg-color);
+}
+
+.md-typeset .question > .admonition-title::after,
+.md-typeset .question > summary::after {
+  color: var(--md-primary-fg-color);
 }
 
 @media screen and (max-width: 700px) {

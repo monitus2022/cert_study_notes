@@ -77,6 +77,9 @@ requiring every deep dive to exist yet. A hub must include, in roughly this orde
 5. **Related preparation:** links to existing notes, practice, projects, and tools using relative
    paths, e.g. `../../notes/interview-preparation.md`.
 
+The Math Foundations hub is intentionally minimal: keep only its overview and core path table
+unless asked to add more.
+
 ## 4. Resource pages and deep dives
 
 Every external core resource has its own page at `docs/topics/<topic>/<slug>.md`.
